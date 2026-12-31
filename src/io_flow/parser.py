@@ -79,13 +79,15 @@ Rules:
   ones default to ``step``. Reordering renumbers -- that is the trade.
   ``autoedges:`` beside the list chains each step to the next (``true`` types
   them ``next``; a string names the type).
-* **``~region`` groups without containing.** Its ``$``-members stay top-level
-  (``parent`` None); the viewer draws a backdrop around wherever they land.
-  Every top-level node *declared under* the region joins it -- members and
-  nodes declared inline in their relation blocks alike -- so the backdrop
-  encloses the whole branch written there. A region's ``type:`` is the
-  ``_root`` default for those same nodes, so a region of questions says
-  ``type: question`` once; members' children follow the parent-type rules.
+* **``~region`` groups without containing.** It may sit at the top of
+  ``nodes:`` or inside any node; its ``$``-members keep the parent they would
+  have had without it (None at the top, else that node), and the viewer draws
+  a backdrop around wherever they land. Every node *declared under* the
+  region at its level joins it -- members and nodes declared inline in their
+  relation blocks alike -- so the backdrop encloses the whole branch written
+  there. A region's ``type:`` is the default type for those same nodes, so a
+  region of questions says ``type: question`` once; members' children follow
+  the parent-type rules. A region inside a node carries ``parent``.
   Regions nest (a node joins every enclosing one), and a ``~region`` may sit
   inside a relation block: its members are declared inline there, each
   connected by that relation -- "the yes branch, as a region". A relation
@@ -123,8 +125,8 @@ from .emit import SKIN_SUFFIXES, is_inline_css
 
 SIGIL = "$"
 # A region groups nodes *visually* without containing them: its `$`-members
-# stay top-level (parent unchanged, free to lay out by connectivity) and the
-# region is drawn afterwards as a backdrop around wherever they land. `#` can't
+# keep their parent (free to lay out by connectivity) and the region is drawn
+# afterwards as a backdrop around wherever they land. `#` can't
 # be a YAML key (it starts a comment), so regions use `~` -- read as a soft,
 # approximate grouping, the opposite of a hard bounding box.
 REGION_SIGIL = "~"
@@ -204,6 +206,34 @@ def _anchor_spec(value: Any, where: str) -> dict[str, str]:
     return out
 
 
+def _edge_look(spec: dict[str, Any], where: str) -> dict[str, Any]:
+    """The look an edge spec writes in YAML: ``color`` (any CSS colour), ``dash`` (true for the default dashes, false for a solid line, or a dash pattern such as ``"5 4"``) and ``width`` (a stroke width in px). The viewer sets them on the path, so they win over CSS rules for the edge type."""
+    out: dict[str, Any] = {}
+    if spec.get("color") is not None:
+        out["color"] = str(spec["color"])
+    dash = spec.get("dash")
+    if dash is True:
+        out["dash"] = "6 4"
+    elif dash is False:
+        out["dash"] = "none"
+    elif isinstance(dash, (str, int, float)):
+        out["dash"] = str(dash)
+    elif dash is not None:
+        raise ValueError(f"{where}: 'dash' must be true, false or a dash pattern such as \"5 4\", got {dash!r}")
+    width = spec.get("width")
+    if width is not None:
+        if isinstance(width, bool) or not isinstance(width, (int, float)) or width <= 0:
+            raise ValueError(f"{where}: 'width' must be a positive number of px, got {width!r}")
+        out["width"] = width
+    return out
+
+
+# What a type declaration may say about layout, beyond its look. Each is a default for every node of the type (a node's own `tier:`, `elk:` or `anchors:` wins); `layout: stack` and `direction:` exist only on types.
+TYPE_LAYOUT_KEYS = ("layout", "tier", "elk", "anchors", "direction")
+TYPE_RELATION_KEYS = ("label", "anchor", "color", "dash", "width")
+DIRECTIONS = ("RIGHT", "DOWN", "LEFT", "UP")
+
+
 class Relations:
     """What the document's ``relations:`` block (plus the built-ins) declares.
 
@@ -222,6 +252,7 @@ class Relations:
         self.type: dict[str, str] = {}
         self.as_node: dict[str, str] = {}
         self.region: dict[str, dict[str, Any]] = {}
+        self.look: dict[str, dict[str, Any]] = {}
 
 
 def _region_opt(value: Any, where: str) -> dict[str, Any] | None:
@@ -232,16 +263,25 @@ def _region_opt(value: Any, where: str) -> dict[str, Any] | None:
     if value is True:
         return {}
     if isinstance(value, dict):
-        bad = [k for k in value if str(k) not in ("label", "class", "type")]
+        bad = [k for k in value if str(k) not in ("label", "class", "type", "together")]
         if bad:
             raise ValueError(
-                f"{where}: 'region' takes label/class/type only, got {bad[0]!r}"
+                f"{where}: 'region' takes label/class/type/together only, got {bad[0]!r}"
             )
         return {str(k): v for k, v in value.items()}
     raise ValueError(
-        f"{where}: 'region' must be true, false, or a mapping of label/class/type, "
+        f"{where}: 'region' must be true, false, or a mapping of label/class/type/together, "
         f"got {value!r}"
     )
+
+
+def _together(value: Any, parent_id: str | None, where: str) -> bool:
+    """A region's ``together:``: true has the layout keep its members in one block with room for the backdrop, false lets them land where their edges take them. Unset, a region inside a node keeps them together (siblings there sit too close for a backdrop drawn afterwards) and a top-level one does not."""
+    if value is None:
+        return parent_id is not None
+    if not isinstance(value, bool):
+        raise ValueError(f"{where}: 'together' must be true or false, got {value!r}")
+    return value
 
 
 def _as_type(value: Any, where: str) -> str | None:
@@ -306,6 +346,9 @@ def _edge_keys_for(data: dict[str, Any]) -> Relations:
         region = _region_opt(spec.get("region"), f"relations.{name}")
         if region is not None:
             rel.region[str(name)] = region
+        look = _edge_look(spec, f"relations.{name}")
+        if look:
+            rel.look[str(name)] = look
     return rel
 
 
@@ -504,6 +547,19 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
         )
     descriptors = {str(k): str(v) for k, v in descriptors.items()}
 
+    # `rows:` registers keys whose mapping lists a node's rows by name: `rows: {values: value}` makes `values: {PASS: pass, FAIL: {type: fail}}` on any node two children, `<node>.PASS` and `<node>.FAIL`, labeled by their keys. A string entry is the row's type, a mapping is a node spec, and an empty entry takes the registered default type. The ids are scoped to the node, so every check can have its own PASS without inventing a unique name.
+    rows = data.get("rows", {}) or {}
+    if not isinstance(rows, dict):
+        raise ValueError("rows: must be a mapping of key -> default row type")
+    rows = {str(k): (str(v) if v is not None else DEFAULT_TYPE) for k, v in rows.items()}
+    for key in rows:
+        if key.startswith((SIGIL, REGION_SIGIL)) or key in edge_keys or key in (
+            "edges", "steps", "autoedges", "type", "label", "class"
+        ):
+            raise ValueError(
+                f"rows: {key!r} is already a node, region, relation or reserved key"
+            )
+
     # A type may say what its untyped children are: `childtype:` in the
     # declaration, which beats the structural fallback and loses to an explicit
     # `defaults:` entry (that is the diagram overriding a shared declaration).
@@ -514,6 +570,77 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
 
     declarations = jinja_templates.load_types(None, data.get("types"))
 
+    # Layout and edge settings a type carries for its nodes, resolved along its `extends:` chain (nearest declaration wins; a type's `relations:` merge relation by relation, key by key). Returns (layout, relations): layout holds stack/tier/elk/anchors/direction, relations maps a relation name to its label/anchor/look defaults for edges written on nodes of the type. Read from the packaged types and this document's `types:` block, like `childtype:`.
+    type_cache: dict[str, tuple[dict[str, Any], dict[str, dict[str, Any]]]] = {}
+
+    def type_settings(type_name: str | None) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+        if type_name is None or type_name not in declarations:
+            return {}, {}
+        if type_name in type_cache:
+            return type_cache[type_name]
+        where = f"types.{type_name}"
+        fields, _classes = jinja_templates.resolve_type(type_name, declarations)
+        raw: dict[str, Any] = {}
+        rels_raw: dict[str, dict[str, Any]] = {}
+        for step in reversed(fields["chain"]):  # farthest ancestor first, so nearest wins
+            decl = declarations[step] or {}
+            raw.update({k: decl[k] for k in TYPE_LAYOUT_KEYS if decl.get(k) is not None})
+            step_rels = decl.get("relations")
+            if step_rels is None:
+                continue
+            if not isinstance(step_rels, dict):
+                raise ValueError(f"types.{step}.relations: must be a mapping of relation name -> defaults")
+            for rname, rspec in step_rels.items():
+                if not isinstance(rspec, dict):
+                    raise ValueError(f"types.{step}.relations.{rname}: must be a mapping of {'/'.join(TYPE_RELATION_KEYS)}")
+                rels_raw.setdefault(str(rname), {}).update(rspec)
+        layout: dict[str, Any] = {}
+        if "layout" in raw:
+            if raw["layout"] != "stack":
+                raise ValueError(f"{where}: 'layout' must be 'stack' (a stacked list of the children), got {raw['layout']!r}")
+            layout["stack"] = True
+        if "tier" in raw:
+            if isinstance(raw["tier"], bool) or not isinstance(raw["tier"], (int, float)):
+                raise ValueError(f"{where}: 'tier' must be a number, got {raw['tier']!r}")
+            layout["tier"] = raw["tier"]
+        if "elk" in raw:
+            if not isinstance(raw["elk"], dict):
+                raise ValueError(f"{where}: 'elk' must be a mapping of ELK options")
+            layout["elk"] = {str(k): str(v) for k, v in raw["elk"].items()}
+        if "anchors" in raw:
+            a = raw["anchors"]
+            if not isinstance(a, dict) or set(map(str, a)) - {"in", "out"} or any(str(v) not in ANCHOR_SIDES for v in a.values()):
+                raise ValueError(f"{where}: 'anchors' must map in/out to one of {', '.join(ANCHOR_SIDES)}, got {a!r}")
+            layout["anchors"] = {str(k): str(v) for k, v in a.items()}
+        if "direction" in raw:
+            d = str(raw["direction"]).upper()
+            if d not in DIRECTIONS:
+                raise ValueError(f"{where}: 'direction' must be one of {', '.join(DIRECTIONS)}, got {raw['direction']!r}")
+            layout["direction"] = d
+        rels: dict[str, dict[str, Any]] = {}
+        for rname, rspec in rels_raw.items():
+            rwhere = f"{where}.relations.{rname}"
+            if rname not in edge_keys:
+                raise ValueError(f"{rwhere}: {rname!r} is not a relation (built-in or in relations:)")
+            bad = sorted(set(map(str, rspec)) - set(TYPE_RELATION_KEYS))
+            if bad:
+                raise ValueError(f"{rwhere}: unknown key(s) {', '.join(bad)}; expected {', '.join(TYPE_RELATION_KEYS)}")
+            out: dict[str, Any] = {}
+            if rspec.get("label") is not None:
+                out["label"] = str(rspec["label"])
+            if rspec.get("anchor") is not None:
+                out["anchor"] = _anchor_spec(rspec["anchor"], rwhere)
+            look = _edge_look(rspec, rwhere)
+            if look:
+                out["look"] = look
+            rels[rname] = out
+        type_cache[type_name] = (layout, rels)
+        return type_cache[type_name]
+
+    # Check every type this document declares, used or not, so a typo in a setting fails here rather than doing nothing.
+    for declared in (data.get("types") or {}):
+        type_settings(str(declared))
+
     def child_type(parent_type: str | None) -> str | None:
         if parent_type is None or parent_type not in declarations:
             return None
@@ -521,22 +648,17 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
         value = fields.get("childtype")
         return str(value) if value is not None else None
 
-    # Regions open around their member walk (a stack: a region may be declared
-    # inside a relation block of a node that is itself in a region). Every
-    # top-level node declared while a region is open -- a member, or a node
-    # declared inline in a member's relation block -- joins every open region,
-    # so the backdrop encloses the whole branch written under it. A region's
-    # `type:` is the `_root` default for those same nodes (innermost wins);
-    # members' children follow the usual parent-type rules.
+    # Regions open around their member walk (a stack: a region may be declared inside a relation block of a node that is itself in a region, or inside a node that a region holds). A region sits at one level, the parent of the node or block it is written in (None at the top of nodes:). Every node declared at that level while the region is open -- a member, or a node declared inline in a member's relation block -- joins it, so the backdrop encloses the whole branch written under it; a member's own children are inside the member's box already and join nothing. A region's `type:` is the default type for those same nodes (innermost wins); members' children follow the usual parent-type rules.
     regions: list[dict[str, Any]] = []
     region_ids: set[str] = set()
     open_regions: list[dict[str, Any]] = []
 
-    def default_type(parent_type: str | None, fallback: str = DEFAULT_TYPE) -> str:
-        if parent_type is None:
-            for region in reversed(open_regions):
-                if region.get("type") is not None:
-                    return str(region["type"])
+    def default_type(
+        parent_type: str | None, fallback: str = DEFAULT_TYPE, parent_id: str | None = None
+    ) -> str:
+        for region in reversed(open_regions):
+            if region.get("parent") == parent_id and region.get("type") is not None:
+                return str(region["type"])
         key = parent_type if parent_type is not None else "_root"
         if key in defaults:
             return str(defaults[key])
@@ -650,9 +772,9 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
             # (labeled like the box would be, classed `<relation>`), the
             # declared form of `yes: {~r: {...}}`. References declared
             # elsewhere are not written here, so they stay outside; a block
-            # that declares nothing makes no region. Regions are top-level
-            # only, so a nested owner's block makes none either. An unmarked
-            # `region:` inside the block overrides the relation's setting.
+            # that declares nothing makes no region. The region sits at the
+            # owner's level, beside it like the nodes the block declares. An
+            # unmarked `region:` inside the block overrides the relation's setting.
             auto_region = relations.region.get(edge_type)
             if isinstance(block, dict) and "region" in block and not str(block["region"]).startswith(SIGIL):
                 auto_region = _region_opt(block["region"], f"{SIGIL}{node_id}.{edge_type}")
@@ -661,7 +783,7 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
                 for k, v in block.items()
             )
             opened: dict[str, Any] | None = None
-            if auto_region is not None and declares and parent_id is None:
+            if auto_region is not None and declares:
                 rid = f"{node_id}.{edge_type}"
                 if rid in region_ids:
                     raise ValueError(f"duplicate region {REGION_SIGIL}{rid}")
@@ -673,6 +795,10 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
                 }
                 if auto_region.get("type") is not None:
                     opened["type"] = str(auto_region["type"])
+                if parent_id is not None:
+                    opened["parent"] = parent_id
+                if _together(auto_region.get("together"), parent_id, f"{SIGIL}{node_id}.{edge_type}"):
+                    opened["together"] = True
                 regions.append(opened)
                 region_ids.add(rid)
                 open_regions.append(opened)
@@ -702,19 +828,16 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
                 # A region inside the block: its members are declared
                 # inline here (each connected by this relation) and the
                 # region's backdrop wraps them plus everything declared
-                # under them -- "the yes branch, as a region".
-                if parent_id is not None:
-                    raise ValueError(
-                        f"{SIGIL}{node_id}.{edge_type}: region {key} would put "
-                        f"its members beside a nested node, but regions are "
-                        f"top-level only (members have no parent)"
-                    )
+                # under them -- "the yes branch, as a region". Its members
+                # are the owner's siblings, so it sits at the owner's level.
                 add_region(
                     key[len(REGION_SIGIL):],
                     value,
                     on_member=lambda nid: sites.append(
                         (edge_owner, edge_type, nid, None, None, block_group)
                     ),
+                    parent_id=parent_id,
+                    parent_type=parent_type,
                 )
                 continue
             key_ref = key.startswith(SIGIL)
@@ -784,22 +907,20 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
         seen.add(node_id)
 
         label = spec.get("label")
-        if any(str(k).startswith(REGION_SIGIL) for k in spec):
-            raise ValueError(
-                f"{SIGIL}{node_id}: a region ({REGION_SIGIL}...) can only be declared "
-                f"at the top level of nodes:, not nested inside a node"
-            )
-        children = {k: v for k, v in spec.items() if str(k).startswith(SIGIL)}
+        # `$children` and `~regions` of children, in the order written. A region here holds children of this node: they get it as their parent and the backdrop is drawn around them inside this node's box.
+        children = {k: v for k, v in spec.items() if str(k).startswith((SIGIL, REGION_SIGIL))}
         # An untyped node falls back to what it structurally *is*: `group` when
         # it holds children, `node` when it doesn't. It renders through
         # group.html either way -- compound-ness is a state -- but carrying the
         # type means `.node--group` styling applies too. A `defaults:` entry
         # still wins, as does the `step` fallback inside a `steps:` list.
-        if fallback_type == DEFAULT_TYPE and (children or spec.get("steps")):
+        if fallback_type == DEFAULT_TYPE and (
+            children or spec.get("steps") or any(spec.get(k) for k in rows)
+        ):
             fallback_type = "group"
         node_type = (
             str(spec["type"]) if spec.get("type") is not None
-            else default_type(parent_type, fallback_type)
+            else default_type(parent_type, fallback_type, parent_id)
         )
         # `edges` is reserved inside a node: a locally-declared explicit-edge
         # list (an omitted from/to defaults to this node), not sidebar data.
@@ -808,7 +929,9 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
         node_data = {
             str(k): v
             for k, v in spec.items()
-            if not str(k).startswith(SIGIL) and k not in ("edges", "steps", "autoedges")
+            if not str(k).startswith((SIGIL, REGION_SIGIL))
+            and k not in ("edges", "steps", "autoedges")
+            and str(k) not in rows
         }
         node: dict[str, Any] = {
             "id": node_id,
@@ -819,12 +942,12 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
             "label": label if label is not None else name,
             "data": _plain(node_data),
         }
-        if parent_id is None and open_regions:
-            # Top-level and written under a region: a member of every open
-            # one (backdrops nest), tagged with the innermost.
-            for region in open_regions:
+        here = [r for r in open_regions if r.get("parent") == parent_id]
+        if here:
+            # Written under a region at this node's level: a member of every such open one (backdrops nest), tagged with the innermost.
+            for region in here:
                 region["members"].append(node_id)
-            node["region"] = open_regions[-1]["id"]
+            node["region"] = here[-1]["id"]
         nodes.append(node)
         # `src:` names a file whose text is embedded for a viewer panel to show.
         src = node_data.get("src")
@@ -855,6 +978,39 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
                     node_id,
                     node_type,
                     ctype,
+                )
+        # Rows (keys registered in `rows:`) are children named by their key, in the order written, ahead of any `$children`.
+        for key, row_type in rows.items():
+            block = spec.get(key)
+            if block is None:
+                continue
+            if not isinstance(block, dict):
+                raise ValueError(
+                    f"{SIGIL}{node_id}.{key}: must be a mapping of row name -> "
+                    f"type or node spec, got {block!r}"
+                )
+            for row_key, row_spec in block.items():
+                row_key = str(row_key)
+                if row_key.startswith((SIGIL, REGION_SIGIL)):
+                    raise ValueError(
+                        f"{SIGIL}{node_id}.{key}: row {row_key!r} is named by its "
+                        f"key alone, without {SIGIL} or {REGION_SIGIL}"
+                    )
+                if isinstance(row_spec, str):
+                    row_spec = {"type": row_spec}
+                elif row_spec is None:
+                    row_spec = {}
+                elif not isinstance(row_spec, dict):
+                    raise ValueError(
+                        f"{SIGIL}{node_id}.{key}.{row_key}: must be a type name or "
+                        f"a node spec, got {row_spec!r}"
+                    )
+                add_node(
+                    f"{node_id}.{row_key}",
+                    {"label": row_key, **row_spec},
+                    node_id,
+                    node_type,
+                    row_type,
                 )
         # `steps:` is a list of children whose position is their identity: the
         # id is the parent's plus the index, so `$stages2` addresses the third
@@ -890,17 +1046,20 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
                 f"list -- there is no order to chain without one"
             )
         for child_key, child_spec in children.items():
-            add_node(_strip(str(child_key)), child_spec, node_id, node_type)
+            child_key = str(child_key)
+            if child_key.startswith(REGION_SIGIL):
+                add_region(child_key[len(REGION_SIGIL):], child_spec, None, node_id, node_type)
+            else:
+                add_node(_strip(child_key), child_spec, node_id, node_type)
 
-    def add_region(rid: str, spec: Any, on_member: Any = None) -> None:
-        """A `~id` block: declare its `$`-members as ordinary top-level nodes
-        (parent stays None -- no containment) and record the region so the
-        viewer can draw a backdrop around them. Non-`$` keys are region data
-        (label, class, ...); `type:` is the default type for every untyped
-        top-level node declared under the region. A `~` key inside is a nested
-        region (its members belong to both). `on_member` is called with each
-        direct member's id -- how a region inside a relation block connects
-        its members to the owner."""
+    def add_region(
+        rid: str,
+        spec: Any,
+        on_member: Any = None,
+        parent_id: str | None = None,
+        parent_type: str | None = None,
+    ) -> None:
+        """A `~id` block: declare its `$`-members as ordinary nodes at the region's level (`parent_id`: None at the top of nodes:, else the node the region is written in or beside) and record the region so the viewer can draw a backdrop around them. The region contains nothing: members keep that parent and lay out as its other children do. Non-`$` keys are region data (label, class, ...); `type:` is the default type for every untyped node declared under the region at its level. A `~` key inside is a nested region (its members belong to both). `on_member` is called with each direct member's id -- how a region inside a relation block connects its members to the owner."""
         if not rid:
             raise ValueError(f"invalid region name {REGION_SIGIL!r}: must be non-empty")
         if not isinstance(spec, dict):
@@ -920,7 +1079,7 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
             str(k): v
             for k, v in spec.items()
             if not str(k).startswith((SIGIL, REGION_SIGIL))
-            and str(k) not in ("label", "class", "type")
+            and str(k) not in ("label", "class", "type", "together")
         }
         region: dict[str, Any] = {
             "id": rid,
@@ -931,6 +1090,10 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
             region["class"] = str(spec["class"])
         if region_type is not None:
             region["type"] = region_type
+        if parent_id is not None:
+            region["parent"] = parent_id
+        if _together(spec.get("together"), parent_id, f"region {REGION_SIGIL}{rid}"):
+            region["together"] = True
         if region_data:
             region["data"] = _plain(region_data)
         # Record before walking members so an outer backdrop is drawn first
@@ -942,9 +1105,9 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
             for mkey, mspec in member_items:
                 mkey = str(mkey)
                 if mkey.startswith(REGION_SIGIL):
-                    add_region(mkey[len(REGION_SIGIL):], mspec, on_member)
+                    add_region(mkey[len(REGION_SIGIL):], mspec, on_member, parent_id, parent_type)
                     continue
-                add_node(_strip(mkey), mspec, None, None)  # top-level: no containment
+                add_node(_strip(mkey), mspec, parent_id, parent_type)  # the region's level: no containment
                 if on_member is not None:
                     on_member(_strip(mkey))
         finally:
@@ -999,6 +1162,16 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
     # and still have it grouped (e.g. a stage-specific step tagging all its
     # edges with that stage).
     node_group = {n["id"]: (n.get("data") or {}).get("group") for n in nodes}
+    type_of = {n["id"]: n["type"] for n in nodes}
+
+    def relation_defaults(node_id: str | None, edge_type: str | None) -> dict[str, Any]:
+        """The defaults a relation takes on a node of this type: the type's `relations:` entry, else nothing."""
+        return type_settings(type_of.get(node_id))[1].get(edge_type, {}) if edge_type else {}
+
+    def merged_look(trel: dict[str, Any], edge_type: str | None, own: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Relation look, then the owner type's, then the edge's own, key by key."""
+        return {**relations.look.get(edge_type or "", {}), **trel.get("look", {}), **(own or {})}
+
     for owner, edge_type, ref, annotation, context_key, block_group in sites:
         if ref not in node_ids:
             where = f"for {owner}.{context_key}" if context_key else f"({edge_type}) from {owner}"
@@ -1013,16 +1186,20 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
             edge["weight"] = annotation
         elif isinstance(annotation, str) and annotation:
             edge["label"] = annotation
+        # A relation written on a node takes that node type's defaults for it (the type's `relations:`) before the diagram's.
+        trel = relation_defaults(owner, edge_type)
+        default_label = trel.get("label", relations.label.get(edge_type))
         if (
             "label" not in edge
             and not isinstance(annotation, str)
-            and edge_type in relations.label
+            and default_label is not None
             and owner not in junctions
         ):
             # The entry said nothing about the label (an inline declaration,
             # a bare reference, or a weight): the relation's default applies.
             # An empty string is an explicit "no label" and keeps it off.
-            edge["label"] = relations.label[edge_type]
+            if default_label:
+                edge["label"] = default_label
         # A block-level `group:` wins over the node's own `group:`. May be a
         # list (edge belongs to several groups).
         grp = block_group if block_group is not None else node_group.get(owner)
@@ -1030,8 +1207,13 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
             edge["group"] = [str(x) for x in grp]
         elif grp is not None:
             edge["group"] = str(grp)
-        if edge_type in relation_anchors:
+        if "anchor" in trel:
+            edge["anchor"] = trel["anchor"]
+        elif edge_type in relation_anchors:
             edge["anchor"] = relation_anchors[edge_type]
+        look = merged_look(trel, edge_type)
+        if look:
+            edge["look"] = look
         edges.append(edge)
 
     for owner, edge_type, text in literals:
@@ -1110,12 +1292,21 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
         # Endpoint pinning: an explicit anchor wins; otherwise a typed edge
         # inherits its relation's default anchor, so explicit `inherits`
         # entries render like derived ones.
+        # The type defaults come from the node the edge is declared in, or its source at top level.
+        trel = relation_defaults(owner if owner is not None else source, edge.get("type"))
         if spec.get("anchor") is not None:
             edge["anchor"] = _anchor_spec(spec["anchor"], f"explicit edge {spec!r}")
+        elif "anchor" in trel:
+            edge["anchor"] = trel["anchor"]
         elif edge.get("type") in relation_anchors:
             edge["anchor"] = relation_anchors[edge["type"]]
-        if "label" not in edge and edge.get("type") in relations.label:
-            edge["label"] = relations.label[edge["type"]]
+        if "label" not in edge:
+            default_label = trel.get("label", relations.label.get(edge.get("type") or ""))
+            if default_label:
+                edge["label"] = default_label
+        look = merged_look(trel, edge.get("type"), _edge_look(spec, f"explicit edge {spec!r}"))
+        if look:
+            edge["look"] = look
         edges.append(edge)
 
     # --- Pass 2c: dedupe --------------------------------------------------------
@@ -1183,6 +1374,22 @@ def parse(data: dict[str, Any], base_dir: Path | None = None) -> dict[str, Any]:
     legend = data.get("legend")
     if legend is not None:
         graph["legend"] = _legend(legend)
+        # An edge sample takes the look its edges have: the relation's, then, with `of: <type>`, that type's for the relation.
+        for where in ("edges", "edgeKey"):
+            for entry in graph["legend"].get(where, []):
+                trel = type_settings(str(entry["of"]))[1].get(entry["type"], {}) if entry.get("of") else {}
+                look = {**relations.look.get(entry["type"], {}), **trel.get("look", {})}
+                if look:
+                    entry["look"] = look
+
+    # Layout settings per node type in play (resolved through `extends:`), for the viewer's layout engine: stack, tier, elk, anchors, direction.
+    type_layout = {t: type_settings(t)[0] for t in sorted({n["type"] for n in nodes})}
+    type_layout = {t: v for t, v in type_layout.items() if v}
+    if type_layout:
+        graph["typeLayout"] = type_layout
+    # The diagram-wide look of each relation that has one, for the legend's automatic edge rows.
+    if relations.look:
+        graph["edgeLooks"] = dict(relations.look)
 
     style = data.get("style")
     if style is not None:

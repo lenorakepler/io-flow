@@ -129,6 +129,15 @@ window.IOFlow = window.IOFlow || {};
     return vis;
   }
 
+  // A look written in the YAML (`color`, `dash`, `width` on a relation, on a type's relations, or on the edge) as inline style, so it wins over CSS rules for the edge type. The colour goes through --edge, which the stroke and the arrowhead (context-stroke) both read. A weighted edge keeps the width its flow gives it.
+  function applyLook(p, look, weighted) {
+    if (!look) return;
+    if (look.color) p.style.setProperty("--edge", look.color);
+    if (look.dash) p.style.strokeDasharray = look.dash;
+    if (look.width && !weighted) p.style.strokeWidth = look.width + "px";
+  }
+  IOF.applyEdgeLook = applyLook;
+
   function absPos(state, id) {
     return boxOf(state, visibleIdOf(state, id));
   }
@@ -172,10 +181,14 @@ window.IOFlow = window.IOFlow || {};
     state.graph.nodes.forEach((n) => {
       nodeById[n.id] = n;
     });
+    // A type's `anchors:` (graph.typeLayout) is the default for its nodes; the node's own wins per end.
+    const typeLayout = state.graph.typeLayout || {};
     const nodeSide = (id, key) => {
       const n = nodeById[id];
-      const a = n && n.data && n.data.anchors;
-      return a ? SIDES[a[key]] : undefined;
+      if (!n) return undefined;
+      const own = n.data && n.data.anchors;
+      const side = (own && own[key]) || ((typeLayout[n.type] || {}).anchors || {})[key];
+      return side ? SIDES[side] : undefined;
     };
     // `diagram: sidebarOnlyEdgeTypes: [...]` — relations that are recorded in
     // the model (and listed in a node's sidebar) but never drawn or routed.
@@ -466,6 +479,7 @@ window.IOFlow = window.IOFlow || {};
           (width != null ? " edge--weighted" : "")
       );
       if (width != null) p.style.strokeWidth = width.toFixed(1) + "px";
+      applyLook(p, edge.look, width != null);
       // Sankey ribbons carry no arrowheads (direction is unambiguous and
       // the triangles read as clutter at band widths).
       if (!(sankey && width != null)) {
@@ -489,6 +503,7 @@ window.IOFlow = window.IOFlow || {};
     applyGeometry(state, eps);
     resize(state);
     if (IOF.regions) IOF.regions.renderAll(state); // draw region backdrops behind nodes
+    if (IOF.groups) IOF.groups.paint(state); // color edges by legend group (groups.js)
   }
 
   // Re-route on drag/nudge. Anchor stacks depend on neighbors' relative
@@ -556,6 +571,7 @@ window.IOFlow = window.IOFlow || {};
     if (hidden) off.add(group);
     else off.delete(group);
     if (state.edgeGeom) applyGeometry(state, state.edgeGeom);
+    if (IOF.groups) IOF.groups.refresh(state); // `diagram: groupFade:` (groups.js)
   }
 
   // Saved routes ({"src>tgt#k": [path d, label x, label y]}, the layout block's _routes) keyed by edge index, as {d, label}.

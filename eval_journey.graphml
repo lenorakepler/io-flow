@@ -1,0 +1,1994 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:y="http://www.yworks.com/xml/graphml">
+  <key id="d0" for="node" yfiles.type="nodegraphics" />
+  <key id="d1" for="edge" yfiles.type="edgegraphics" />
+  <key id="d2" for="node" attr.name="description" attr.type="string" />
+  <key id="d3" for="node" attr.name="id" attr.type="string" />
+  <key id="d4" for="node" attr.name="type" attr.type="string" />
+  <key id="d5" for="edge" attr.name="type" attr.type="string" />
+  <key id="d6" for="edge" attr.name="weight" attr.type="double" />
+  <graph edgedefault="directed" id="G">
+    <node id="n0">
+      <data key="d2">Split from the first registration for the drawing only: every fix lands here. A task, grader or data change starts a new content group and counts as a round; the preflight runs again before upload.</data>
+      <data key="d3">reregister</data>
+      <data key="d4">stage</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="0.0" y="0.0" width="227.0" height="48.0" />
+          <y:Fill color="#DCEBFA" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">A re-registered version after
+a fix (a new round)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n1" yfiles.foldertype="group">
+      <data key="d3">g2</data>
+      <data key="d4">gate</data>
+      <data key="d0">
+        <y:ProxyAutoBoundsNode>
+          <y:Realizers active="0">
+            <y:GroupNode>
+              <y:Geometry x="287.0" y="0.0" width="374.0" height="180.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#FDE7C8" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Gates 2: run shape (tier emulator or taiga)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="false" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+            <y:GroupNode>
+              <y:Geometry x="287.0" y="0.0" width="120.0" height="50.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#FDE7C8" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Gates 2: run shape (tier emulator or taiga)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="true" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+          </y:Realizers>
+        </y:ProxyAutoBoundsNode>
+      </data>
+      <graph edgedefault="directed" id="n1:">
+        <node id="n1::n0">
+          <data key="d2">Refusals, provider errors, timeouts, out-of-memory and no-answer rollouts are left out of the count.</data>
+          <data key="d3">c_n</data>
+          <data key="d4">platform</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="302.0" y="39.0" width="227.0" height="48.0" />
+              <y:Fill color="#D8F0DC" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">measurable rollouts: at least
+6</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n1::n1">
+          <data key="d2">The share of measurable rollouts that passed. It decides which soundness subset is read next.</data>
+          <data key="d3">c_rate</data>
+          <data key="d4">platform</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="559.0" y="39.0" width="87.0" height="40.0" />
+              <y:Fill color="#D8F0DC" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">pass rate</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n1::n2">
+          <data key="d2">Best minus worst measurable score.</data>
+          <data key="d3">c_spread</data>
+          <data key="d4">platform</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="302.0" y="117.0" width="199.0" height="48.0" />
+              <y:Fill color="#D8F0DC" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">score spread: at least 10
+points</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+      </graph>
+    </node>
+    <node id="n2">
+      <data key="d2">If the transcripts show the environment stopped the solver (a missing tool, an unshipped reference), it is a data fix: ship the resource.</data>
+      <data key="d3">few</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="721.0" y="0.0" width="185.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">relaunch, or rerun with
+refusal fallback</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n3" yfiles.foldertype="group">
+      <data key="d3">claims</data>
+      <data key="d4">gate</data>
+      <data key="d0">
+        <y:ProxyAutoBoundsNode>
+          <y:Realizers active="0">
+            <y:GroupNode>
+              <y:Geometry x="966.0" y="0.0" width="367.0" height="180.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#FDE7C8" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Claims that arrive with the run (checked, never
+taken as fact)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="false" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+            <y:GroupNode>
+              <y:Geometry x="966.0" y="0.0" width="120.0" height="50.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#FDE7C8" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Claims that arrive with the run (checked, never
+taken as fact)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="true" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+          </y:Realizers>
+        </y:ProxyAutoBoundsNode>
+      </data>
+      <graph edgedefault="directed" id="n3:">
+        <node id="n3::n0">
+          <data key="d2">PASS, NEEDS_REVIEW or FAIL, with per-rollout TP/TN/FP/FN labels and follow-ups.</data>
+          <data key="d3">c_review</data>
+          <data key="d4">platform</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="981.0" y="55.0" width="185.0" height="40.0" />
+              <y:Fill color="#D8F0DC" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">platform review verdict</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n3::n1">
+          <data key="d2">Blocking (red) or advisory (yellow), a severity, a resolution status; the rebuttal assistant's finding_valid, draft_rebuttal or inconclusive. Land within about a day of a Taiga run.</data>
+          <data key="d3">c_taiga_qa</data>
+          <data key="d4">taiga</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="1196.0" y="55.0" width="122.0" height="40.0" />
+              <y:Fill color="#E7DDF6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">Taiga QA items</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n3::n2">
+          <data key="d2">A Latch Bot comment: REVISE or READY FOR SCALE-UP, key points, trap alignment, hardening ideas.</data>
+          <data key="d3">c_yeast</data>
+          <data key="d4">yeast</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="981.0" y="125.0" width="199.0" height="40.0" />
+              <y:Fill color="#FFF4C2" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">Yeast supplemental review</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+      </graph>
+    </node>
+    <node id="n4" yfiles.foldertype="group">
+      <data key="d2">Not read here: FP and FN of failures, the fork, trap alignment, since nothing fired. Saturation at tier emulator is fair evidence; Taiga passes more, not less. The plugin's verdict is NEEDS-WORK, or BROKEN when a pass was not earned.</data>
+      <data key="d3">s_sat</data>
+      <data key="d4">subset</data>
+      <data key="d0">
+        <y:ProxyAutoBoundsNode>
+          <y:Realizers active="0">
+            <y:GroupNode>
+              <y:Geometry x="1393.0" y="0.0" width="395.0" height="180.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#D6F1F2" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Soundness when every measurable rollout passed
+(saturated)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="false" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+            <y:GroupNode>
+              <y:Geometry x="1393.0" y="0.0" width="120.0" height="50.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#D6F1F2" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Soundness when every measurable rollout passed
+(saturated)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="true" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+          </y:Realizers>
+        </y:ProxyAutoBoundsNode>
+      </data>
+      <graph edgedefault="directed" id="n4:">
+        <node id="n4::n0">
+          <data key="d2">No guess, constant, data-dependent shortcut, key lookup or dead field behind any pass.</data>
+          <data key="d3">sat_earned</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="1408.0" y="55.0" width="150.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">every pass earned?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n4::n1">
+          <data key="d2">No consistency mismatch, configuration error or lenient tolerance that passes a wrong answer.</data>
+          <data key="d3">sat_grader</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="1588.0" y="55.0" width="185.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">grader does not decide?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n4::n2">
+          <data key="d2">Does the task name the decision or disclose the rule; does the default tool route give the key; is any item near the border; would the negative framing or chaining restore a fork. The answers rank the hardening fixes.</data>
+          <data key="d3">sat_why</data>
+          <data key="d4">ours</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="1408.0" y="125.0" width="192.0" height="40.0" />
+              <y:Fill color="#E4E4E4" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">why does every run pass?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+      </graph>
+    </node>
+    <node id="n5" yfiles.foldertype="group">
+      <data key="d2">Not read here: passes earned, trap alignment. The plugin's verdict is BROKEN when an unfair cause decides a score, SOUND at zero passes when every failure is wrong_workflow and the recipe reaches the key, CONTESTED or UNVERIFIED.</data>
+      <data key="d3">s_zero</data>
+      <data key="d4">subset</data>
+      <data key="d0">
+        <y:ProxyAutoBoundsNode>
+          <y:Realizers active="0">
+            <y:GroupNode>
+              <y:Geometry x="1848.0" y="0.0" width="708.0" height="180.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#D6F1F2" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Soundness when no measurable rollout passed</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="false" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+            <y:GroupNode>
+              <y:Geometry x="1848.0" y="0.0" width="120.0" height="50.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#D6F1F2" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Soundness when no measurable rollout passed</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="true" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+          </y:Realizers>
+        </y:ProxyAutoBoundsNode>
+      </data>
+      <graph edgedefault="directed" id="n5:">
+        <node id="n5::n0">
+          <data key="d2">wrong_workflow, grader_artifact, spec_ambiguity, gt_error or env_resource.</data>
+          <data key="d3">z_cause</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="1863.0" y="39.0" width="220.0" height="48.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">cause of every failure, from
+its transcript</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n5::n1">
+          <data key="d3">z_recipe</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="2113.0" y="39.0" width="213.0" height="48.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">does the notes recipe reach
+the key? (notes_retry)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n5::n2">
+          <data key="d2">No unreachable threshold, configuration error, ungraded answers or consistency mismatch.</data>
+          <data key="d3">z_grader</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="2356.0" y="39.0" width="185.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">grader does not decide?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n5::n3">
+          <data key="d2">On any held-and-discarded answer: do the task's words select the key's reading? For generated and synthetic evals: is every judgement the key makes stated or forced by the data?</data>
+          <data key="d3">z_reading</data>
+          <data key="d4">ours</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="1863.0" y="117.0" width="234.0" height="48.0" />
+              <y:Fill color="#E4E4E4" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">literal-reading test; no-paper
+rule</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n5::n4">
+          <data key="d2">Taiga QA items, platform review issues, the Yeast review: each VALID, INVALID, PARTLY WRONG or UNVERIFIED, deciding or a wart.</data>
+          <data key="d3">z_threads</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="2127.0" y="117.0" width="220.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">reviewer threads adjudicated</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+      </graph>
+    </node>
+    <node id="n6" yfiles.foldertype="group">
+      <data key="d2">Everything is read. A spread under 10 points with passes and failures is read the same way with a WARN. The plugin's verdict is SOUND, BROKEN, CONTESTED or UNVERIFIED.</data>
+      <data key="d3">s_full</data>
+      <data key="d4">subset</data>
+      <data key="d0">
+        <y:ProxyAutoBoundsNode>
+          <y:Realizers active="0">
+            <y:GroupNode>
+              <y:Geometry x="0.0" y="240.0" width="722.0" height="258.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#D6F1F2" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Soundness with spread (some passed, some failed)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="false" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+            <y:GroupNode>
+              <y:Geometry x="0.0" y="240.0" width="120.0" height="50.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#D6F1F2" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Soundness with spread (some passed, some failed)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="true" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+          </y:Realizers>
+        </y:ProxyAutoBoundsNode>
+      </data>
+      <graph edgedefault="directed" id="n6:">
+        <node id="n6::n0">
+          <data key="d2">TP and TN as much as FP and FN; our own classification is recorded, and the soundness gate reads ours.</data>
+          <data key="d3">f_labels</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="15.0" y="279.0" width="234.0" height="64.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">every rollout's platform label
+reviewed against its
+transcript</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n6::n1">
+          <data key="d3">f_earned</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="279.0" y="279.0" width="150.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">every pass earned?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n6::n2">
+          <data key="d2">wrong_workflow, grader_artifact, spec_ambiguity, gt_error or env_resource, from the transcript and the re-derived deciding fact.</data>
+          <data key="d3">f_cause</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="459.0" y="279.0" width="178.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">cause of every failure</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n6::n3">
+          <data key="d2">The literal-reading test at the deciding step; the rescue-sentence and one-sentence tests; the no-paper rule.</data>
+          <data key="d3">f_fork</data>
+          <data key="d4">ours</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="15.0" y="373.0" width="227.0" height="40.0" />
+              <y:Fill color="#E4E4E4" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">is the fork an analysis call?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n6::n4">
+          <data key="d3">f_grader</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="272.0" y="373.0" width="185.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">grader does not decide?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n6::n5">
+          <data key="d2">Taiga QA items, platform review issues, the Yeast review: each VALID, INVALID, PARTLY WRONG or UNVERIFIED, deciding or a wart.</data>
+          <data key="d3">f_threads</data>
+          <data key="d4">plugin</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="487.0" y="373.0" width="220.0" height="40.0" />
+              <y:Fill color="#EFE3D6" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">reviewer threads adjudicated</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n6::n6">
+          <data key="d2">Do the failures match the designed trap: YES, PARTIAL or NO.</data>
+          <data key="d3">f_trap</data>
+          <data key="d4">ours</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="15.0" y="443.0" width="122.0" height="40.0" />
+              <y:Fill color="#E4E4E4" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">trap alignment</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+      </graph>
+    </node>
+    <node id="n7">
+      <data key="d2">State the premise in one sentence after the separability test; remove a leading or disclosing line; restore enough of the question for the trap to fire; one hint when softening. A new round with new rollouts.</data>
+      <data key="d3">fix_task</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="782.0" y="240.0" width="164.0" height="40.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">fix the task wording</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n8">
+      <data key="d2">A false statement about the key, the grader or the method; a stale count; the trap section regrounded from the runs; a new trap recorded. Keeps the content group, the runs and the assessment.</data>
+      <data key="d3">fix_notes</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1006.0" y="240.0" width="199.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">fix the notes (notes-only
+version)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n9">
+      <data key="d2">The ground truth lives in the grader's expected values, so a re-derived key is a grader change: from the shipped bundle with a second implementation. Also form or sign; a synonym or case the predicate omits; a band that excludes a defensible convention, widened only if every wrong route still fails; an ungraded field graded or removed; a configuration error or unreachable threshold; a boundary tightened only to the valid edge. A new round.</data>
+      <data key="d3">fix_grader</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1265.0" y="240.0" width="227.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">fix the grader (including its
+key)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n10">
+      <data key="d2">De-identification; an accession, author or source handle in a read header or file name; a stray ground-truth or key file; a gzip name or time that leaks; a readable answer. The analysis the data support does not change, so the key stands. A new round.</data>
+      <data key="d3">fix_data_hygiene</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1552.0" y="240.0" width="213.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">fix the data: hygiene (what
+the files reveal)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n11">
+      <data key="d2">Ship a missing reference or resource; change the data so the default route's answer is wrong or a border item appears; remove a shortcut the data allow; replace data whose premise is false in the reads. Every earlier measurement is stale and the key is re-derived. A new round.</data>
+      <data key="d3">fix_data_content</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1825.0" y="240.0" width="213.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">fix the data: content (what
+feeds the analysis)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n12">
+      <data key="d2">Adding instructions never fixes it.</data>
+      <data key="d3">fix_guess</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="0.0" y="558.0" width="199.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">what let the guess or the
+unearned pass through?</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n13">
+      <data key="d2">Reached when the saturation checks pass: the plugin's NEEDS-WORK. The saturation questions rank these; a no never rules one out.</data>
+      <data key="d3">harden</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="259.0" y="558.0" width="213.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">harden, in the ranked order
+(one attempt per round)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n14">
+      <data key="d2">Raise the salience of the decision, never its resolution; a data fact, not a method; the weaker of two hints; revert if most runs then pass. At tier emulator, when the runs never reached the deciding check, the arbiter comes first.</data>
+      <data key="d3">soften</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="532.0" y="558.0" width="220.0" height="64.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">SOUND at zero passes: soften
+with one hint, or try the
+arbiter</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n15">
+      <data key="d2">Do the wrong answers turn on a decision the task asks for?</data>
+      <data key="d3">fix_newtrap</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="812.0" y="558.0" width="234.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">the failures are real but off-
+target</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n16">
+      <data key="d2">Until then the soundness gate is UNKNOWN with the cause 'assessment unverified'.</data>
+      <data key="d3">fetch</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1106.0" y="558.0" width="185.0" height="64.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">UNVERIFIED: fetch the
+transcripts, re-run the
+assessment</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n17">
+      <data key="d2">An agreed reviewer finding, an open blocking issue, or the platform's revision request. Each carries a priority, an axis, the evidence and the exact requested edit (the Yeast review format; assessment_issue rows). Data before grader, grader before task, task before notes.</data>
+      <data key="d3">by_axis</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1351.0" y="558.0" width="206.0" height="48.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">a blocking issue: its axis
+names the fix</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n18" yfiles.foldertype="group">
+      <data key="d3">g4</data>
+      <data key="d4">gate</data>
+      <data key="d0">
+        <y:ProxyAutoBoundsNode>
+          <y:Realizers active="0">
+            <y:GroupNode>
+              <y:Geometry x="0.0" y="682.0" width="507.0" height="196.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#FDE7C8" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Gates 4: paperwork (reached when every soundness
+check passed: SOUND)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="false" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+            <y:GroupNode>
+              <y:Geometry x="0.0" y="682.0" width="120.0" height="50.0" />
+              <y:Fill color="#F7F7F7" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="left" autoSizePolicy="node_width" backgroundColor="#FDE7C8" borderDistance="0.0" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#000000" visible="true">Gates 4: paperwork (reached when every soundness
+check passed: SOUND)</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+              <y:State closed="true" innerGraphDisplayEnabled="false" />
+              <y:Insets bottom="15" left="15" right="15" top="15" />
+            </y:GroupNode>
+          </y:Realizers>
+        </y:ProxyAutoBoundsNode>
+      </data>
+      <graph edgedefault="directed" id="n18:">
+        <node id="n18::n0">
+          <data key="d2">A regrounded-from-N tag matching the traps that fired.</data>
+          <data key="d3">p_notes</data>
+          <data key="d4">ours</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="15.0" y="737.0" width="227.0" height="48.0" />
+              <y:Fill color="#E4E4E4" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">notes trap section regrounded
+from the runs?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n18::n1">
+          <data key="d2">Notes and metadata issues close with a notes-only version; task, grader and data issues need new content.</data>
+          <data key="d3">p_issues</data>
+          <data key="d4">ours</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="272.0" y="737.0" width="220.0" height="40.0" />
+              <y:Fill color="#E4E4E4" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">every blocking issue closed?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+        <node id="n18::n2">
+          <data key="d2">Disputed: a complete drafted reply. Agreed: the fix made. A thread with no vote yet keeps this open.</data>
+          <data key="d3">p_replies</data>
+          <data key="d4">ours</data>
+          <data key="d0">
+            <y:ShapeNode>
+              <y:Geometry x="15.0" y="815.0" width="178.0" height="48.0" />
+              <y:Fill color="#E4E4E4" transparent="false" />
+              <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">every blocking QA item
+answered?</y:NodeLabel>
+              <y:Shape type="roundrectangle" />
+            </y:ShapeNode>
+          </data>
+        </node>
+      </graph>
+    </node>
+    <node id="n19">
+      <data key="d2">No platform write; the scientist enters it in the console at the review gate.</data>
+      <data key="d3">fix_reply</data>
+      <data key="d4">fix</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="567.0" y="682.0" width="234.0" height="40.0" />
+          <y:Fill color="#F9D9DC" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">draft the reply in the records</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n20">
+      <data key="d2">Only when every paperwork check passed. Final when every required gate passed at the arbiter's tier; provisional below it.</data>
+      <data key="d3">ready</data>
+      <data key="d4">stage</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="861.0" y="682.0" width="227.0" height="40.0" />
+          <y:Fill color="#DCEBFA" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">Readiness at the tier reached</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n21">
+      <data key="d2">Held until Taiga is marked available again; then launch.</data>
+      <data key="d3">parked</data>
+      <data key="d4">hold</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1148.0" y="682.0" width="80.0" height="40.0" />
+          <y:Fill color="#DCEBFA" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">parked</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n22">
+      <data key="d2">Set ready for review; the platform's review returns approved or certified, or asks for a revision.</data>
+      <data key="d3">submit</data>
+      <data key="d4">hold</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1288.0" y="682.0" width="213.0" height="40.0" />
+          <y:Fill color="#DCEBFA" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">submitted: held by platform</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n23">
+      <data key="d3">closed_acc</data>
+      <data key="d4">closed</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="1561.0" y="682.0" width="136.0" height="40.0" />
+          <y:Fill color="#FDE7C8" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">closed: accepted</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n24">
+      <data key="d2">A call naming the contested fact, the disputed key, or the worth decision. The answer sends the eval back to the check or the fix it names.</data>
+      <data key="d3">hold_sci</data>
+      <data key="d4">hold</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="0.0" y="938.0" width="227.0" height="48.0" />
+          <y:Fill color="#DCEBFA" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">held by scientist (CONTESTED,
+a disputed key, or worth)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n25">
+      <data key="d2">An agent proposes from the trap's reality, the Taiga calibration forecast, how many evals cover the same decision, the rounds spent and the wording audit; the scientist confirms retire.</data>
+      <data key="d3">worth</data>
+      <data key="d4">stage</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="287.0" y="938.0" width="199.0" height="48.0" />
+          <y:Fill color="#DCEBFA" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">Worth: keep, scale, park,
+retire</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n26">
+      <data key="d3">closed_disc</data>
+      <data key="d4">closed</data>
+      <data key="d0">
+        <y:ShapeNode>
+          <y:Geometry x="546.0" y="938.0" width="213.0" height="40.0" />
+          <y:Fill color="#FDE7C8" transparent="false" />
+          <y:BorderStyle color="#5A5A5A" type="line" width="1.0" />
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#000000" visible="true">closed: discarded (retired)</y:NodeLabel>
+          <y:Shape type="roundrectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <edge id="e0" source="n1::n0" target="n1::n1">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e1" source="n1::n0" target="n2">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e2" source="n1::n1" target="n4">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">every one passed</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e3" source="n1::n1" target="n5">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">none passed</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e4" source="n1::n1" target="n1::n2">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">some passed, some failed</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e5" source="n1::n2" target="n6">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e6" source="n1::n2" target="n6">
+      <data key="d5">warn</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">under 10 points: read the same
+way, with a WARN</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e7" source="n3::n0" target="n6::n0">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">per-rollout labels</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e8" source="n3::n0" target="n6::n5">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">verdict and follow-ups</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e9" source="n3::n0" target="n5::n4">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">verdict and follow-ups</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e10" source="n3::n1" target="n6::n5">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e11" source="n3::n1" target="n5::n4">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e12" source="n3::n2" target="n6::n5">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e13" source="n3::n2" target="n5::n4">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e14" source="n4::n0" target="n13">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e15" source="n4::n0" target="n12">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a pass was not earned: what
+let it through?</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e16" source="n4::n1" target="n13">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e17" source="n4::n1" target="n9">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e18" source="n4::n2" target="n13">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">ranks the fixes</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e19" source="n5::n0" target="n9">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">grader_artifact; gt_error: re-
+derive the key</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e20" source="n5::n0" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">spec_ambiguity: state the
+premise</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e21" source="n5::n0" target="n11">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">env_resource: ship what is
+missing</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e22" source="n5::n0" target="n5::n3">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a held-and-discarded answer
+among the failures</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e23" source="n5::n0" target="n14">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">every failure wrong_workflow:
+SOUND at zero passes</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e24" source="n5::n0" target="n16">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">transcripts could not be read</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e25" source="n5::n1" target="n14">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e26" source="n5::n1" target="n9">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the key is wrong: re-derive it</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e27" source="n5::n1" target="n8">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the recipe is wrong: fix the
+notes so it reaches the key</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e28" source="n5::n2" target="n14">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e29" source="n5::n2" target="n9">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e30" source="n5::n3" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the words support the failing
+answer as well: spec_ambiguity</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e31" source="n5::n3" target="n24">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">cannot tell whether the second
+reading is defensible:
+CONTESTED</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e32" source="n5::n3" target="n14">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the words select the key</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e33" source="n5::n4" target="n17">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">an agreed finding decides a
+score</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e34" source="n5::n4" target="n14">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">none agreed, or none deciding</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e35" source="n6::n0" target="n9">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a confirmed FP (a wrong answer
+passed) or FN (a correct
+answer failed)</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e36" source="n6::n0" target="n6::n1">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the passes</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e37" source="n6::n0" target="n6::n2">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the failures</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e38" source="n6::n0" target="n16">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">transcripts could not be read</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e39" source="n6::n1" target="n18">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e40" source="n6::n1" target="n12">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a pass was not earned: what
+let it through?</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e41" source="n6::n2" target="n9">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">grader_artifact; gt_error: re-
+derive the key</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e42" source="n6::n2" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">spec_ambiguity: state the
+premise</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e43" source="n6::n2" target="n11">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">env_resource: ship what is
+missing</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e44" source="n6::n2" target="n24">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a cause turns on a fact not
+settled from what shipped:
+CONTESTED</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e45" source="n6::n2" target="n6::n3">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">where the passes and failures
+part</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e46" source="n6::n2" target="n6::n6">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">which traps the wrong_workflow
+failures fell into</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e47" source="n6::n3" target="n18">
+      <data key="d5">warn</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">mixed</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e48" source="n6::n3" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a reading of the task:
+spec_ambiguity; a rescue
+sentence that is the whole
+spread</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e49" source="n6::n3" target="n18">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">an analysis call</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e50" source="n6::n4" target="n18">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e51" source="n6::n4" target="n9">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e52" source="n6::n5" target="n17">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">an agreed finding decides a
+score</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e53" source="n6::n5" target="n18">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">none agreed, or none deciding</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e54" source="n6::n6" target="n15">
+      <data key="d5">warn</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">NO: real failures, off-target</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e55" source="n6::n6" target="n18">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">YES or PARTIAL</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e56" source="n12" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the task discloses the answer
+or the rule</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e57" source="n12" target="n9">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the answer shape is guessable:
+move the answer downstream of
+the fork, add a proof-of-work
+field, require every field</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e58" source="n12" target="n10">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a file name, header or shipped
+table gives the answer away</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e59" source="n12" target="n11">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the inputs let the answer be
+read off by eye, or a shortcut
+the data allow: change them</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e60" source="n13" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">remove the leading lines, then
+recalibrate; flip the framing</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e61" source="n13" target="n11">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">change the data so the default
+answer is wrong; add a border
+item</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e62" source="n13" target="n9">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">tighten only to the valid
+boundary</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e63" source="n13" target="n25">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">chain with other evals or
+redesign: a new build; or six
+rounds used</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e64" source="n14" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">the hint</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e65" source="n14" target="n25">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">no hint left that keeps the
+trap</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e66" source="n15" target="n8">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">yes: record the new trap in
+the trap section</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e67" source="n15" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">no: over-hardened, restore
+enough of the question for the
+designed trap to fire</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e68" source="n16" target="n6">
+      <data key="d5">back</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e69" source="n17" target="n7">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">axis task</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e70" source="n17" target="n9">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">axis grader_gt or
+grader_tolerances</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e71" source="n17" target="n8">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">axis notes or metadata</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e72" source="n17" target="n10">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">axis data_hygiene</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e73" source="n17" target="n11">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">axis data_content</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e74" source="n17" target="n24">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a disputed key: another
+defensible derivation, and the
+data do not decide</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e75" source="n18::n0" target="n20">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e76" source="n18::n0" target="n8">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">reground the trap section</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e77" source="n18::n1" target="n20">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e78" source="n18::n1" target="n17">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">an open blocking issue</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e79" source="n18::n2" target="n20">
+      <data key="d5">pass</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e80" source="n18::n2" target="n20">
+      <data key="d5">warn</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">an advisory item on soundness
+unanswered</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e81" source="n18::n2" target="n19">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">a disputed item without a
+reply</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e82" source="n18::n2" target="n17">
+      <data key="d5">fail</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">an agreed item whose fix is
+not made</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e83" source="n19" target="n18::n2">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e84" source="n20" target="n21">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">provisional, arbiter
+unavailable</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e85" source="n20" target="n22">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">final</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e86" source="n22" target="n23">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e87" source="n22" target="n17">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">revision requested</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e88" source="n24" target="n6">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">fact settled: read again</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e89" source="n24" target="n17">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">fix chosen</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e90" source="n24" target="n25">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">worth to decide</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e91" source="n25" target="n21">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true">park</y:EdgeLabel>
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e92" source="n25" target="n26">
+      <data key="d5">then</data>
+      <data key="d1">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0" />
+          <y:LineStyle color="#555555" type="line" width="1.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:BendStyle smoothed="false" />
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+  </graph>
+</graphml>

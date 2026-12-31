@@ -278,6 +278,15 @@ its own (an explicit `""` keeps a label off); `anchor:` works the same way
 relation's block — next. `as:` renders the relation as a box instead of an
 arrow — after that.
 
+A relation can also carry its edges' look, so a chart's edge colours live in the YAML rather than a stylesheet: `color:` (any CSS colour), `dash:` (`true` for the default dashes, `false` for a solid line, or a pattern such as `"5 4"`) and `width:` (px). The viewer sets them on each path, the arrowhead takes the colour, and the legend's sample for that relation shows the same look. An explicit edge in `edges:` takes the same three keys for itself, and a type can set them for the relations written on its nodes (Layout and edges on a type, below).
+
+```yaml
+relations:
+  fails:      {color: "#dc2626"}
+  unfinished: {color: "#64748b", dash: true}
+  then:       {width: 3}
+```
+
 **Inline declarations.** The unmarked side of a `$`-keyed relation entry
 annotates the edge by type: a string is a label, a number is a weight — and a
 **mapping is a declaration**. The node is declared right there, the edge is
@@ -403,13 +412,13 @@ types:
 ```
 
 **Regions.** A `~region` groups nodes *visually* without containing them: its
-`$`-members stay top-level, so the layout places them by their real
-connectivity, and the region is drawn afterwards as a backdrop around wherever
-they landed. Non-`$` keys are the region's `label:`, `class:` (a
-`.region--<class>` on the backdrop), and free data. Every top-level node
-*declared under* the region joins it — members and nodes declared inline in
-their relation blocks alike — so the backdrop encloses the whole branch written
-there. A `type:` on the region is the default type for those same nodes, so a
+`$`-members keep the parent they would have without it (none at the top of
+`nodes:`), so the layout places them by their real connectivity, and the region
+is drawn afterwards as a backdrop around wherever they landed. Non-`$` keys are
+the region's `label:`, `class:` (a `.region--<class>` on the backdrop), and free
+data. Every node *declared under* the region at its level joins it — members
+and nodes declared inline in their relation blocks alike — so the backdrop
+encloses the whole branch written there. A `type:` on the region is the default type for those same nodes, so a
 region of questions says it once (see
 [`examples/regions.yaml`](examples/regions.yaml)):
 
@@ -452,17 +461,35 @@ relations:
 Each `yes:` block that *declares* something gets an automatic region,
 `<owner>.<relation>`, labeled like the box (the relation's `label:` or name)
 and classed `<relation>` (so `.region--yes` tints every yes branch). A block
-that only references nodes declared elsewhere makes no region, and a block on a
-nested node makes none either, since regions are top-level. An unmarked
+that only references nodes declared elsewhere makes no region; a block on a
+nested node makes one at that node's level. An unmarked
 `region:` inside one block overrides the relation — `yes: {region: false, $x:
 {}}` leaves one branch unwrapped, `no: {region: {label: fallout}, $y: {}}`
 wraps one.
 
 Regions nest: a node joins every enclosing region (an outer backdrop encloses
 the inner), is tagged with the innermost, and takes the innermost `type:` that
-is set. Inside a region, `$` keys are always declarations. Regions stay
-top-level — a `~` inside a node, or in a relation block of a node that has a
-parent, is an error.
+is set. Inside a region, `$` keys are always declarations.
+
+A region may also sit *inside a node*, to mark some of its children without adding a box between them and it. The members stay children of that node and lay out as its other children do; the region records the node as its `parent` and its backdrop is drawn inside the node's box:
+
+```yaml
+nodes:
+  $gate1:
+    label: "Gate 1: platform preflight"
+    $lint: {}
+    ~spec_review:                       # three of gate1's children, marked as one review
+      label: spec review
+      type: check
+      $task_review: {}
+      $notes_review: {}
+      $grader_review: {}
+    $guessability: {}
+```
+
+A region joins only the nodes at its own level: a member's own children are inside the member's box already, and an inner region written inside a node of an outer region marks that node's children, not the outer region's members. A region in a relation block of a nested node sits at that node's level, beside the owner like the nodes the block declares.
+
+`together:` says whether the layout keeps a region's members in one block. With `together: true` the region is an extra compound in the graph ELK lays out, holding its members, padded by the backdrop's margin and label strip and at least as wide as its label, so no other node lands inside the backdrop; the compound exists only for ELK, is dropped after layout, and positions stay relative to the real parent. With `together: false` the members go wherever their edges take them and the backdrop is drawn afterwards around wherever they landed, so a non-member placed between two members ends up inside it. A region inside a node is `together` unless it says otherwise, since siblings there sit closer than a backdrop's margin; a top-level region is not, which is how regions always behaved there. An outer backdrop encloses the backdrops of the regions written inside it.
 
 **Ordered children.** A pipeline's stages are a list, not eight nodes that each
 need a name. `steps:` says so: position *is* identity, so the id is the parent's
@@ -497,6 +524,22 @@ The trade is the obvious one: **reordering the list renumbers everything after
 it**, so references and saved layout positions follow position, not content.
 Name the ones you point at (`$name:` children) if that matters more than terseness.
 
+**Rows named by their key.** When a node's children are a short list of named things, such as the values a check can give, `$`-children make every one invent a globally unique name (`$task_review_pass`, `$notes_review_pass`, ...). A top-level `rows:` block registers a key whose mapping lists children by name instead; the id is the parent's plus the key, so it is unique without your help:
+
+```yaml
+rows:
+  values: value                 # a node's `values:` mapping becomes rows; `value` is the default type
+nodes:
+  $task_review:
+    values:
+      PASS: pass                # a string is the row's type: id task_review.PASS, label PASS
+      WARN:                     # empty: the default type
+      FAIL: {type: fail, fix: task wording, calls: $verdict}   # a mapping is a full node spec
+  $verdict: {}
+```
+
+The key is the label (a `label:` in the mapping overrides it), rows come in the order written and ahead of any `$children`, and `$task_review.FAIL` addresses a row from anywhere. A row key takes no `$`. Without a `rows:` block the same key is ordinary data, so registering one changes nothing in a diagram that does not declare it. Under `classLayout:` a stacked type with rows renders as a member list, which is the usual way to use it.
+
 **Legend.** Without a `legend:` block the viewer lists every type present as a
 bare chip. Declaring one says which types are worth explaining and what to call
 them — and each sample is *rendered by that type's own template*, so it carries
@@ -516,6 +559,20 @@ legend:
 `nodes:`/`edges:` each take a list or a mapping, and a list entry may be any of
 the three spellings. A type that appears only in the legend still ships its
 `css:`, so the sample can't quietly render unstyled.
+
+**Edge groups as series.** An edge's `group:` (a string, or a list when it belongs to several) is a toggle key: each entry of `legend: groups:` becomes a row that shows or hides the edges of that group, and `diagram: hiddenEdgeGroups: [...]` starts groups hidden. A group entry may set `color:`, which draws every edge of the group in that color (an edge's own `color:` still wins) and colors the row's sample. With two or more group rows the legend adds an All / None row above them. `diagram: groupFade: true` fades every node whose grouped edges are all hidden, so showing a single group leaves only its path at full strength. Give each series its own edge `type:` as well when two series share an edge between the same two nodes, since edges that differ only in `group:` are merged. This is how one chart draws several runs through the same steps, one toggleable path per run (engine/groups.js):
+
+```yaml
+diagram: {groupFade: true}
+edges:
+  - {from: $inspect, to: $flag, type: run1, group: run1}
+  - {from: $inspect, to: $flag, type: run2, group: run2}
+  - {from: $flag, to: $report_mean, type: run2, group: run2}
+legend:
+  groups:
+    - {group: run1, label: "Run 1", color: "#2a78d6"}
+    - {group: run2, label: "Run 2", color: "#eb6834"}
+```
 
 **Layout config.** `diagram:` merges over the ELK defaults:
 
@@ -623,6 +680,10 @@ write is markup; `{{ values }}` are escaped.
 | `blocks` | `{name: jinja}` replacing a block of the inherited template outright — reaches what the fields above don't cover, and `{{ super() }}` appends instead of replacing |
 | `template` | a whole template written inline in the YAML — it owns the wrapper element, exactly like a file, and may itself `{% extends "node.html" %}` |
 | `sidebar` | inline Jinja for the detail panel, instead of the generic data dump |
+| `layout` | `stack`: the type's children stack as a list, as `diagram: classLayout:` does for the types it names |
+| `direction` | `RIGHT`, `DOWN`, `LEFT` or `UP`: the order its children's edges run in, whatever the chart's direction |
+| `tier`, `elk`, `anchors` | defaults for every node of the type, with the meaning they have on a node; a node's own value wins |
+| `relations` | `{relation: {label, anchor, color, dash, width}}`: defaults for the edges of that relation written on a node of this type |
 
 Titles, meta lines and bodies all wrap inside the node (at its max-width);
 only a compound's header bar, which is a fixed-height strip, stays on one line.
@@ -644,6 +705,31 @@ function:
 So: standard look with your content → the field. Different markup → the block.
 `node.html.j2` line `{{ title | default(label, true) }}` is the seam — say
 nothing and the node's `label` fills in.
+
+#### Layout and edges on a type
+
+The fields at the bottom of that table are read by the layout and the edges rather than the templates, so one declaration can say how a kind of box is arranged and how its edges look:
+
+```yaml
+types:
+  verdict: {extends: group, layout: stack}        # its rows stack as a list
+  gate:    {extends: group, direction: DOWN}      # inside it, edges run top to bottom
+  outcome: {tier: 2, anchors: {in: left}}         # every outcome in column 2, entered from the left
+  any:
+    relations:
+      then: {color: "#dc2626", width: 3}          # `then:` written on an `any` node is a thick red edge
+  all:
+    relations:
+      then: {color: "#16a34a", width: 3}          # and on an `all` node a thick green one
+```
+
+They inherit through `extends:` like the other fields: the nearest declaration of `tier`, `elk`, `anchors`, `direction` or `layout` wins, and `relations` merge relation by relation and key by key. A type's relation defaults apply to the edges of that relation written on its nodes, which for an `in` relation are the edges arriving at the node; an explicit edge takes them from the node it is declared in, or from its source at the top level. Order of precedence, for each key: the edge's own value, then its node type's, then the relation's.
+
+`direction:` works around a limit of ELK, which lays the whole chart out in one pass and ignores a direction set on one box. A box whose type has a direction is laid out on its own first, with the edges inside it, and then takes part in the chart's layout as a fixed-size box, the same way a stacked list does. Two consequences: edges in or out of such a box are drawn by io-flow rather than routed by ELK, and nodes inside it with no edges between them share one layer, which runs across the box when the direction is `DOWN` or `UP`. The `dagre` engine ignores `direction:` on a type.
+
+A legend edge entry can show a type's look with `of:`: `{type: then, of: any, label: "then, from ANY FAILS"}` draws the sample with the `then` look an `any` node gives it.
+
+Like `childtype:`, these fields are read from the packaged types and the diagram's own `types:` block, not from a project `templates/types.yaml`.
 
 #### Inheriting
 

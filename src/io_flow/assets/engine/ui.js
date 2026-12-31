@@ -86,13 +86,23 @@ window.IOFlow = window.IOFlow || {};
   // ---- Legend ----------------------------------------------------------------
   // An edge legend row: a real stroke sample + label. Clickable to toggle every
   // edge of that type (wired below). `data-edge-type` is the toggle key.
-  function edgeRow(type, label, off) {
+  // A sample's inline style from a look written in the YAML (the parser puts it on legend entries, and on graph.edgeLooks per relation), as edges.js applyLook does on the canvas.
+  function lookStyle(look) {
+    if (!look) return "";
+    const parts = [];
+    if (look.color) parts.push(`--edge: ${look.color}`);
+    if (look.dash) parts.push(`stroke-dasharray: ${look.dash}`);
+    if (look.width) parts.push(`stroke-width: ${look.width}px`);
+    return parts.length ? ` style="${IOF.esc(parts.join("; "))}"` : "";
+  }
+
+  function edgeRow(type, label, off, look) {
     return (
       `<div class="legend__row legend__row--edge${off ? " legend__row--off" : ""}" role="listitem" tabindex="0"` +
       ` data-edge-type="${IOF.esc(type)}" aria-pressed="${off ? "true" : "false"}"` +
       ` title="Toggle ${IOF.esc(label || type)} edges">` +
       `<svg class="legend__edge" width="42" height="12" aria-hidden="true">` +
-      `<path class="edge edge--${IOF.esc(type)}" d="M1,6 H34" marker-end="url(#arrow)"></path>` +
+      `<path class="edge edge--${IOF.esc(type)}" d="M1,6 H34" marker-end="url(#arrow)"${lookStyle(look)}></path>` +
       `</svg><span class="legend__text">${IOF.esc(label || type)}</span></div>`
     );
   }
@@ -113,11 +123,11 @@ window.IOFlow = window.IOFlow || {};
   // A non-interactive colour key: same stroke sample as edgeRow, but no
   // `--edge` class / `data-edge-type`, so wireEdgeToggles never touches it.
   // Use `legend: edgeKey:` to explain edge colours without making them toggles.
-  function keyRow(type, label) {
+  function keyRow(type, label, look) {
     return (
       `<div class="legend__row legend__row--key" role="listitem">` +
       `<svg class="legend__edge" width="42" height="12" aria-hidden="true">` +
-      `<path class="edge edge--${IOF.esc(type)}" d="M1,6 H34" marker-end="url(#arrow)"></path>` +
+      `<path class="edge edge--${IOF.esc(type)}" d="M1,6 H34" marker-end="url(#arrow)"${lookStyle(look)}></path>` +
       `</svg><span class="legend__text">${IOF.esc(label || type)}</span></div>`
     );
   }
@@ -168,8 +178,8 @@ window.IOFlow = window.IOFlow || {};
         rows.push(`<div class="legend__row" role="listitem">${n.html}</div>`);
       });
       const off = state.hiddenEdgeTypes || new Set();
-      (declared.edges || []).forEach((e) => rows.push(edgeRow(e.type, e.label, off.has(e.type))));
-      (declared.edgeKey || []).forEach((e) => rows.push(keyRow(e.type, e.label)));
+      (declared.edges || []).forEach((e) => rows.push(edgeRow(e.type, e.label, off.has(e.type), e.look)));
+      (declared.edgeKey || []).forEach((e) => rows.push(keyRow(e.type, e.label, e.look)));
       const offG = state.hiddenEdgeGroups || new Set();
       (declared.groups || []).forEach((g) => rows.push(groupRow(g.group, g.label, offG.has(g.group))));
       legend.innerHTML = rows.join("");
@@ -203,7 +213,7 @@ window.IOFlow = window.IOFlow || {};
             `<div class="node node--${IOF.esc(t)}" role="listitem"><span class="node__title">${IOF.esc(t)}</span></div>`
         )
         .join("") +
-      edgeTypes.map((t) => edgeRow(t, t, (state.hiddenEdgeTypes || new Set()).has(t))).join("");
+      edgeTypes.map((t) => edgeRow(t, t, (state.hiddenEdgeTypes || new Set()).has(t), (state.graph.edgeLooks || {})[t])).join("");
     wireEdgeToggles(state, legend);
   }
 

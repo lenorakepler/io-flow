@@ -597,6 +597,28 @@ body {
 #legend .legend__row--off .legend__text {
   text-decoration: line-through;
 }
+/* Edge groups as series (engine/groups.js): the All / None row above the
+   group toggles, and the fade `diagram: groupFade: true` puts on nodes whose
+   grouped edges are all hidden. */
+#legend .legend__row--groups-all {
+  gap: 4px;
+}
+#legend .legend__all {
+  font: inherit;
+  font-size: 11px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+#legend .legend__all:hover {
+  background: rgb(var(--shadow-rgb) / 0.06);
+}
+.node.node--group-off {
+  opacity: 0.25;
+}
 
 /* ---- Dim (M3) ------------------------------------------------------------- */
 .dimmed {

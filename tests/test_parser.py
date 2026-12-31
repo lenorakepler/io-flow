@@ -214,10 +214,60 @@ def test_region_type_is_the_default_for_everything_declared_under_it():
     assert _node(graph, "note").get("region") is None
 
 
-def test_region_nested_in_a_node_is_an_error():
-    """Regions are top-level only (MVP): a `~` inside a node is rejected."""
-    with pytest.raises(ValueError, match="region"):
-        parse({"nodes": {"$g": {"type": "group", "~inner": {"$a": {}}}}})
+def test_region_inside_a_node_groups_some_of_its_children():
+    """A `~` inside a node: its members are that node's children, the region records the node as its parent, and the node's other children stay out of it."""
+    graph = parse(
+        {
+            "relations": {"fails": {}},
+            "nodes": {
+                "$gate": {
+                    "type": "group",
+                    "$lint": {},
+                    "~spec": {
+                        "label": "spec review",
+                        "type": "check",
+                        "$task": {"fails": {"$task_failed": {"type": "failure"}}},
+                        "$notes": {"$detail": {}},
+                    },
+                    "$guess": {},
+                },
+                "~top": {"$after": {}},
+            },
+        }
+    )
+    assert [n["id"] for n in graph["nodes"] if n["parent"] == "gate"] == [
+        "lint", "task", "task_failed", "notes", "guess"]          # written order, no containment
+    by_id = {r["id"]: r for r in graph["regions"]}
+    assert by_id["spec"] == {"id": "spec", "label": "spec review", "type": "check", "parent": "gate",
+                             "together": True, "members": ["task", "task_failed", "notes"]}
+    assert "parent" not in by_id["top"] and "together" not in by_id["top"]   # top level: as before
+    assert _node(graph, "task")["type"] == "check"                  # the region's type, at its level
+    assert _node(graph, "task_failed")["type"] == "failure"
+    assert _node(graph, "detail")["parent"] == "notes"              # a member's child: inside the member
+    assert _node(graph, "detail").get("region") is None
+    assert _node(graph, "lint").get("region") is None
+    assert _node(graph, "gate")["type"] == "group"
+    assert "~spec" not in _node(graph, "gate")["data"]              # structure, not sidebar data
+    assert ("task", "task_failed") in _edge_set(graph)
+
+
+def test_region_inside_a_node_inside_a_region():
+    """An inner region at a node's level does not leak into the outer, top-level one."""
+    graph = parse(
+        {
+            "nodes": {
+                "~outer": {
+                    "type": "question",
+                    "$g": {"type": "group", "~inner": {"$a": {}}, "$b": {}},
+                },
+            },
+        }
+    )
+    by_id = {r["id"]: r for r in graph["regions"]}
+    assert by_id["outer"]["members"] == ["g"]
+    assert by_id["inner"]["members"] == ["a"]
+    assert _node(graph, "a")["type"] == "node"                      # the outer type is the top level's
+    assert _node(graph, "b").get("region") is None
 
 
 def test_dots_in_names_are_legal_and_meaningless():
@@ -1631,14 +1681,18 @@ def test_regions_nest_and_a_node_joins_every_enclosing_one():
     assert _node(graph, "c")["region"] == "outer"
 
 
-def test_region_in_a_relation_block_of_a_nested_node_is_an_error():
-    with pytest.raises(ValueError, match="top-level only"):
-        parse(
-            {
-                "relations": {"yes": {}},
-                "nodes": {"$g": {"type": "group", "$q": {"yes": {"~r": {"$a": {}}}}}},
-            }
-        )
+def test_region_in_a_relation_block_of_a_nested_node():
+    """The members are the owner's siblings, so the region sits at the owner's level."""
+    graph = parse(
+        {
+            "relations": {"yes": {}},
+            "nodes": {"$g": {"type": "group", "$q": {"yes": {"~r": {"$a": {}}}}}},
+        }
+    )
+    (region,) = graph["regions"]
+    assert region["parent"] == "g" and region["members"] == ["a"]
+    assert _node(graph, "a")["parent"] == "g"
+    assert ("q", "a") in _edge_set(graph)
 
 
 def test_region_in_a_relation_block_alone_still_makes_the_box():
@@ -1705,19 +1759,187 @@ def test_block_level_region_overrides_the_relation():
     assert "region" not in {k for e in graph["edges"] for k in e}
 
 
-def test_relation_region_skips_nested_owners():
+def test_relation_region_wraps_a_nested_owners_block_at_its_level():
     graph = parse(
         {
             "relations": {"yes": {"region": True}},
             "nodes": {"$g": {"type": "group", "$q": {"yes": {"$a": {}}}}},
         }
     )
-    assert graph.get("regions", []) == []
+    assert graph["regions"] == [{"id": "q.yes", "label": "yes", "class": "yes", "parent": "g", "together": True, "members": ["a"]}]
     assert _node(graph, "a")["parent"] == "g"
 
 
+def test_region_together_defaults_by_level_and_can_be_set():
+    graph = parse(
+        {
+            "relations": {"yes": {"region": {"together": False}}},
+            "nodes": {
+                "~top": {"together": True, "$a": {}},
+                "$g": {"type": "group", "~free": {"together": False, "$b": {}}, "$q": {"yes": {"$c": {}}}},
+            },
+        }
+    )
+    by_id = {r["id"]: r for r in graph["regions"]}
+    assert by_id["top"].get("together") is True
+    assert "together" not in by_id["free"] and "together" not in by_id["q.yes"]
+    assert "data" not in by_id["top"]                               # reserved, not free data
+    with pytest.raises(ValueError, match="'together' must be true or false"):
+        parse({"nodes": {"~r": {"together": "yes", "$a": {}}}})
+
+
 def test_relation_region_option_is_validated():
-    with pytest.raises(ValueError, match="'region' takes label/class/type only"):
+    with pytest.raises(ValueError, match="'region' takes label/class/type/together only"):
         parse({"relations": {"yes": {"region": {"members": []}}}, "nodes": {}})
     with pytest.raises(ValueError, match="'region' must be true, false, or a mapping"):
         parse({"relations": {"yes": {"region": "yes"}}, "nodes": {}})
+
+
+def test_rows_name_children_by_key():
+    """A registered `rows:` key turns each entry into a child: id <node>.<key>, label the key, a string entry its type."""
+    graph = parse(
+        {
+            "rows": {"values": "value"},
+            "nodes": {
+                "$task_review": {
+                    "values": {
+                        "PASS": "pass",
+                        "WARN": None,
+                        "FAIL": {"type": "fail", "fix": "task", "calls": "$verdict"},
+                    },
+                },
+                "$verdict": {},
+            },
+        }
+    )
+    parent = _node(graph, "task_review")
+    assert parent["type"] == "group"  # rows make it a container, like $children
+    assert "values" not in parent["data"]  # the block is structure, not sidebar data
+    rows = [n for n in graph["nodes"] if n["parent"] == "task_review"]
+    assert [n["id"] for n in rows] == ["task_review.PASS", "task_review.WARN", "task_review.FAIL"]
+    assert [n["label"] for n in rows] == ["PASS", "WARN", "FAIL"]
+    assert [n["type"] for n in rows] == ["pass", "value", "fail"]
+    assert rows[2]["data"]["fix"] == "task"
+    assert ("task_review.FAIL", "verdict") in _edge_set(graph)
+
+
+def test_rows_are_addressable_and_unregistered_keys_stay_data():
+    graph = parse(
+        {
+            "rows": {"values": None},
+            "nodes": {
+                "$lint": {"values": {"failed": {}}},
+                "$verdict": {"calls": "$lint.failed"},
+                "$other": {"gives": {"a": 1}},
+            },
+        }
+    )
+    assert _node(graph, "lint.failed")["type"] == "node"
+    assert ("verdict", "lint.failed") in _edge_set(graph)
+    assert _node(graph, "other")["data"]["gives"] == {"a": 1}
+    # Without a rows: block the same key is plain data.
+    g = parse({"nodes": {"$lint": {"values": {"failed": {}}}}})
+    assert not any(n["id"] == "lint.failed" for n in g["nodes"])
+
+
+def test_rows_errors():
+    with pytest.raises(ValueError, match="rows: must be a mapping"):
+        parse({"rows": ["values"], "nodes": {}})
+    with pytest.raises(ValueError, match="already a node, region, relation or reserved key"):
+        parse({"rows": {"calls": None}, "nodes": {}})
+    with pytest.raises(ValueError, match="must be a mapping of row name"):
+        parse({"rows": {"values": None}, "nodes": {"$a": {"values": ["PASS"]}}})
+    with pytest.raises(ValueError, match="named by its key alone"):
+        parse({"rows": {"values": None}, "nodes": {"$a": {"values": {"$PASS": {}}}}})
+    with pytest.raises(DuplicateNodeError):
+        parse({"rows": {"values": None}, "nodes": {"$a": {"values": {"x": {}}}, "$a.x": {}}})
+
+
+# --- What a type carries: layout settings and relation defaults ----------------
+
+
+def test_type_layout_settings_resolve_through_extends():
+    graph = parse(
+        {
+            "types": {
+                "junction": {"tier": 1, "elk": {"elk.priority": 3}, "anchors": {"in": "left"}},
+                "all": {"extends": "junction", "anchors": {"out": "right"}},
+                "verdict": {"extends": "group", "layout": "stack", "tier": 2},
+                "gate": {"extends": "group", "direction": "down"},
+            },
+            "nodes": {
+                "$a": {"type": "all"},
+                "$v": {"type": "verdict", "$row": {}},
+                "$g": {"type": "gate", "$x": {}},
+                "$plain": {},
+            },
+        }
+    )
+    tl = graph["typeLayout"]
+    assert tl["all"] == {"tier": 1, "elk": {"elk.priority": "3"}, "anchors": {"out": "right"}}  # nearest anchors win whole
+    assert tl["verdict"] == {"stack": True, "tier": 2}
+    assert tl["gate"] == {"direction": "DOWN"}
+    assert "node" not in tl and "junction" not in tl          # only types in play, only with settings
+    assert "tier" not in _node(graph, "a")["data"]             # a type default is not node data
+
+
+def test_type_relations_set_label_anchor_and_look_for_edges_written_on_its_nodes():
+    graph = parse(
+        {
+            "relations": {"then": {"label": "next", "width": 3}, "fails": {}},
+            "types": {
+                "any": {"relations": {"then": {"color": "#dc2626", "dash": "2 3", "anchor": {"from": "right"}}}},
+                "all": {"relations": {"then": {"color": "#16a34a", "label": ""}}},
+                "check": {"relations": {"fails": {"label": "fails", "dash": True}}},
+            },
+            "nodes": {
+                "$any": {"type": "any", "then": "$blocked"},
+                "$all": {"type": "all", "then": "$go"},
+                "$other": {"then": "$go"},
+                "$lint": {"type": "check", "fails": {"$any": "lint failed"}},
+                "$blocked": {}, "$go": {},
+            },
+            "edges": [{"from": "$any", "to": "$go", "type": "then", "color": "#000", "dash": False}],
+        }
+    )
+    by = {(e["source"], e["target"]): e for e in graph["edges"]}
+    assert by[("any", "blocked")] == {"source": "any", "target": "blocked", "type": "then", "label": "next",
+                                      "anchor": {"from": "right"}, "look": {"width": 3, "color": "#dc2626", "dash": "2 3"}}
+    assert "label" not in by[("all", "go")]                    # the type's "" keeps the diagram's label off
+    assert by[("all", "go")]["look"] == {"width": 3, "color": "#16a34a"}
+    assert by[("other", "go")]["look"] == {"width": 3} and by[("other", "go")]["label"] == "next"
+    assert by[("lint", "any")]["label"] == "lint failed"      # the entry's own label wins
+    assert by[("lint", "any")]["look"] == {"dash": "6 4"}
+    explicit = [e for e in graph["edges"] if e["source"] == "any" and e["target"] == "go"][0]
+    assert explicit["look"] == {"width": 3, "color": "#000", "dash": "none"}   # the edge's own look wins
+    assert graph["edgeLooks"] == {"then": {"width": 3}}
+
+
+def test_legend_edge_samples_take_the_look():
+    graph = parse(
+        {
+            "relations": {"then": {"width": 3}},
+            "types": {"any": {"relations": {"then": {"color": "red"}}}},
+            "nodes": {"$a": {"type": "any"}},
+            "legend": {"edges": [{"type": "then", "of": "any", "label": "from any"}, "then"]},
+        }
+    )
+    first, second = graph["legend"]["edges"]
+    assert first["look"] == {"width": 3, "color": "red"}
+    assert second["look"] == {"width": 3}
+
+
+def test_type_settings_are_validated():
+    def bad(types, match, relations=None):
+        with pytest.raises(ValueError, match=match):
+            parse({"relations": relations or {}, "types": types, "nodes": {}})
+
+    bad({"t": {"layout": "grid"}}, "'layout' must be 'stack'")
+    bad({"t": {"direction": "sideways"}}, "'direction' must be one of")
+    bad({"t": {"tier": "2"}}, "'tier' must be a number")
+    bad({"t": {"anchors": {"in": "middle"}}}, "'anchors' must map in/out")
+    bad({"t": {"relations": {"nope": {}}}}, "'nope' is not a relation")
+    bad({"t": {"relations": {"calls": {"colour": "red"}}}}, "unknown key")
+    bad({"t": {"relations": {"calls": {"width": -1}}}}, "'width' must be a positive number")
+    with pytest.raises(ValueError, match="'dash' must be true, false or a dash pattern"):
+        parse({"relations": {"x": {"dash": ["a"]}}, "nodes": {}})

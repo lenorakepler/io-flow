@@ -41,7 +41,8 @@ window.IOFlow = window.IOFlow || {};
     // Nodes may declare a `tier:` (integer column, YAML data): every node
     // sharing a tier renders in the same layer -- an invisible grouping
     // tier, e.g. all sankey sources in one column. Activation is global.
-    if (graph.nodes.some((n) => typeof (n.data || {}).tier === "number")) {
+    const tl = graph.typeLayout || {};
+    if (graph.nodes.some((n) => typeof (n.data || {}).tier === "number" || typeof (tl[n.type] || {}).tier === "number")) {
       o["elk.partitioning.activate"] = "true";
     }
     // `wrap:` folds a long layered flow into rows (ELK layered wrapping) so
@@ -175,12 +176,16 @@ window.IOFlow = window.IOFlow || {};
   // order, uniform width) and face ELK as fixed-size leaves. Strict no-op
   // when the key is absent. A bare `classLayout:` means {types: [class]};
   // `classLayout: {types: [...]}` widens it; `classLayout: false` opts out.
+  // A type declared `layout: stack` (graph.typeLayout, resolved through `extends:`) stacks its children as well, with or without the diagram-level key.
   function classLayoutTypes(graph) {
-    const d = graph.diagram;
-    if (!d || !("classLayout" in d) || d.classLayout === false) return null;
-    const cfg = d.classLayout;
-    const types = cfg && Array.isArray(cfg.types) ? cfg.types : ["class"];
-    return new Set(types.map(String));
+    const d = graph.diagram || {};
+    const tl = graph.typeLayout || {};
+    const typed = Object.keys(tl).filter((t) => tl[t].stack);
+    const on = "classLayout" in d && d.classLayout !== false;
+    if (!on && !typed.length) return null;
+    const cfg = on ? d.classLayout : null;
+    const types = on ? (cfg && Array.isArray(cfg.types) ? cfg.types : ["class"]) : [];
+    return new Set(types.map(String).concat(typed));
   }
 
   // Plan the member stacks. viewer.js calls this once, after fonts and
@@ -272,7 +277,64 @@ window.IOFlow = window.IOFlow || {};
     return { pos, roots };
   }
 
-  function toElk(entry, domIndex, hints, stackRoots, collapsed) {
+  // Regions marked `together` (the default for a region inside a node) face ELK as an extra compound around their members, drawn by nothing, padded by the backdrop's own margins (regions.js PAD and LABEL_H), so the members stay in one block and the backdrop has room. The box exists only in the ELK graph: run() drops it again and adds its offset to its members, so positions stay relative to the real parent. Ids carry a prefix no node id can have.
+  const REGION_BOX = "~region:";
+
+  function regionPlan(graph) {
+    const at = {}; // level ("" = top) -> together regions there, in written order
+    const enclosing = {}; // region id -> the region at its level it was written inside, or null
+    const regions = (graph.regions || []).filter((r) => r.together && (r.members || []).length);
+    regions.forEach((r, i) => {
+      const level = r.parent == null ? "" : r.parent;
+      (at[level] = at[level] || []).push(r);
+      // An earlier region at the same level holding all of this one's members is the one it was written inside: two sibling regions never share a member.
+      const outer = regions
+        .slice(0, i)
+        .reverse()
+        .find((o) => (o.parent == null ? "" : o.parent) === level && r.members.every((m) => o.members.includes(m)));
+      enclosing[r.id] = outer ? outer.id : null;
+    });
+    return { at, enclosing };
+  }
+
+  // The ELK children of one level: each child goes in the box of its innermost together region (node.region), each box in the box of the region it was written inside, and every box takes the place of its first member so written order holds.
+  function withRegionBoxes(level, entries, mk, plan) {
+    const here = (plan && plan.at[level == null ? "" : level]) || [];
+    if (!here.length) return entries.map(mk);
+    const pad = IOF.regions ? IOF.regions.PAD : 18;
+    const labelH = IOF.regions ? IOF.regions.LABEL_H : 18;
+    const boxes = {};
+    here.forEach((r) => {
+      const opts = { "elk.padding": `[top=${pad + labelH},left=${pad},bottom=${pad},right=${pad}]` };
+      if (IOF.regions) {
+        opts["elk.nodeSize.constraints"] = "MINIMUM_SIZE";
+        opts["elk.nodeSize.minimum"] = `(${IOF.regions.labelWidth(r.label || r.id)},0)`;
+      }
+      boxes[r.id] = { id: REGION_BOX + r.id, layoutOptions: opts, children: [] };
+    });
+    const top = [];
+    const placed = new Set();
+    function place(rid) {
+      if (placed.has(rid)) return;
+      placed.add(rid);
+      const outer = plan.enclosing[rid];
+      if (outer && boxes[outer]) {
+        place(outer);
+        boxes[outer].children.push(boxes[rid]);
+      } else top.push(boxes[rid]);
+    }
+    entries.forEach((e) => {
+      const el = mk(e);
+      const rid = e.node.region;
+      if (rid && boxes[rid]) {
+        place(rid);
+        boxes[rid].children.push(el);
+      } else top.push(el);
+    });
+    return top;
+  }
+
+  function toElk(entry, domIndex, hints, stackRoots, collapsed, plan) {
     const { node, children } = entry;
     const out = { id: node.id };
     // A collapsed compound faces ELK as a header-only leaf, so its siblings
@@ -287,7 +349,7 @@ window.IOFlow = window.IOFlow || {};
         out.layoutOptions["elk.nodeSize.constraints"] = "MINIMUM_SIZE";
         out.layoutOptions["elk.nodeSize.minimum"] = `(${hw},0)`;
       }
-      out.children = children.map((c) => toElk(c, domIndex, hints, stackRoots, collapsed));
+      out.children = withRegionBoxes(node.id, children, (c) => toElk(c, domIndex, hints, stackRoots, collapsed, plan), plan);
     } else if (isCollapsed) {
       // Header-only box: keep the measured width so the title still fits.
       const el = domIndex[node.id];
@@ -302,8 +364,11 @@ window.IOFlow = window.IOFlow || {};
       out.height = Math.ceil(r.height);
     }
     // tier: pins the node into that ELK partition (activated in
-    // rootOptionsFor when any node declares one).
-    const tier = (node.data || {}).tier;
+    // rootOptionsFor when any node declares one). A type's `tier:` and
+    // `elk:` are the defaults for its nodes; the node's own win.
+    const tl = (plan && plan.typeLayout && plan.typeLayout[node.type]) || {};
+    const ownTier = (node.data || {}).tier;
+    const tier = typeof ownTier === "number" ? ownTier : tl.tier;
     if (typeof tier === "number") {
       out.layoutOptions = Object.assign(out.layoutOptions || {}, {
         "elk.partitioning.partition": String(Math.round(tier)),
@@ -312,8 +377,9 @@ window.IOFlow = window.IOFlow || {};
     // `elk:` on a node: raw ELK options for that node alone, for example
     // `elk: {elk.layered.layering.layerConstraint: FIRST}` to pin a node to
     // the first layer. A partition (tier) only orders layers; this pins one.
-    const own = (node.data || {}).elk;
-    if (own && typeof own === "object") {
+    const ownElk = (node.data || {}).elk;
+    const own = Object.assign({}, tl.elk || {}, ownElk && typeof ownElk === "object" ? ownElk : {});
+    if (Object.keys(own).length) {
       out.layoutOptions = Object.assign(out.layoutOptions || {}, own);
     }
     // Feed a saved position as a placement hint (used with interactive mode on
@@ -563,6 +629,89 @@ window.IOFlow = window.IOFlow || {};
     return withRoutes(pos, routes);
   }
 
+  // Laid ELK children into a positions map relative to each real parent: a region box is not a node, so its members take its offset (withRegionBoxes).
+  function flatten(nodes, pos) {
+    (function walk(list, ox, oy) {
+      (list || []).forEach((n) => {
+        if (String(n.id).startsWith(REGION_BOX)) {
+          walk(n.children, ox + (n.x || 0), oy + (n.y || 0));
+          return;
+        }
+        pos[n.id] = { x: ox + (n.x || 0), y: oy + (n.y || 0), w: n.width || 0, h: n.height || 0 };
+        walk(n.children, 0, 0);
+      });
+    })(nodes, 0, 0);
+    return pos;
+  }
+
+  // A box whose type sets `direction:` (graph.typeLayout) lays its children out in that direction. ELK's whole-graph mode ignores a direction set on one box (ELK_LAYOUT_NOTES.md), so each such box is laid out on its own first, deepest first, with only the edges inside it, and then faces the main layout as a fixed-size leaf, as a stacked list does: run() remaps edges into it to the box. Returns null when no box asks, else {roots: the boxes, pos: their descendants' positions}.
+  async function planDirected(graph, domIndex, stackRoots, collapsed, plan, rootOptions) {
+    const tl = graph.typeLayout || {};
+    const parentOf = {};
+    graph.nodes.forEach((n) => {
+      parentOf[n.id] = n.parent == null ? null : n.parent;
+    });
+    const entryOf = {};
+    (function index(list) {
+      list.forEach((e) => {
+        entryOf[e.node.id] = e;
+        index(e.children);
+      });
+    })(buildForest(graph));
+    const hiddenBy = (id) => {
+      for (let cur = parentOf[id]; cur != null; cur = parentOf[cur]) {
+        if ((stackRoots && stackRoots.has(cur)) || (collapsed && collapsed.has(cur))) return true;
+      }
+      return false;
+    };
+    const depth = (id) => {
+      let d = 0;
+      for (let cur = parentOf[id]; cur != null; cur = parentOf[cur]) d++;
+      return d;
+    };
+    const wanted = graph.nodes
+      .filter((n) => (tl[n.type] || {}).direction && entryOf[n.id].children.length)
+      .filter((n) => !(stackRoots && stackRoots.has(n.id)) && !(collapsed && collapsed.has(n.id)) && !hiddenBy(n.id))
+      .sort((a, b) => depth(b.id) - depth(a.id));
+    if (!wanted.length) return null;
+    const cfg = graph.diagram || {};
+    const skip = new Set([...(cfg.layoutExcludeEdgeTypes || []), ...(cfg.sidebarOnlyEdgeTypes || [])]);
+    const roots = new Set();
+    const pos = {};
+    const elk = new ELK();
+    for (const n of wanted) {
+      const leaves = new Set([...(stackRoots || []), ...roots]);
+      const el = domIndex[n.id];
+      const under = (id) => {
+        for (let cur = parentOf[id]; cur != null; cur = parentOf[cur]) if (cur === n.id) return true;
+        return false;
+      };
+      // Each end goes to its topmost leaf box below this one (a stacked list or an inner direction box).
+      const rep = (id) => {
+        let r = id;
+        for (let cur = id; cur != null && cur !== n.id; cur = parentOf[cur]) if (leaves.has(cur)) r = cur;
+        return r;
+      };
+      const edges = [];
+      graph.edges.forEach((e, i) => {
+        if (skip.has(e.type) || !under(e.source) || !under(e.target)) return;
+        const a = rep(e.source);
+        const b = rep(e.target);
+        if (a !== b) edges.push({ id: "edge_" + i, sources: [a], targets: [b] });
+      });
+      const opts = Object.assign({}, rootOptions, compoundOptions(el), { "elk.direction": tl[n.type].direction });
+      delete opts["elk.interactive"];
+      const children = withRegionBoxes(n.id, entryOf[n.id].children, (c) => toElk(c, domIndex, null, leaves, collapsed, plan), plan);
+      const laid = await elk.layout({ id: n.id, layoutOptions: opts, children, edges });
+      flatten(laid.children, pos);
+      // The box's size for the main layout, read back by toElk's leaf measurement as a stacked list's is.
+      el.style.width = Math.max(Math.ceil(laid.width || 0), headerWidth(el)) + "px";
+      el.style.height = Math.ceil(laid.height || 0) + "px";
+      roots.add(n.id);
+    }
+    return { roots, pos };
+  }
+
   async function run(graph, domIndex, hints, stacks, collapsed) {
     if ((graph.diagram || {}).engine === "dagre") {
       return runDagre(graph, domIndex, stacks, collapsed);
@@ -573,11 +722,16 @@ window.IOFlow = window.IOFlow || {};
     if (hints && Object.keys(hints).length) {
       rootOptions["elk.interactive"] = "true";
     }
+    const plan = regionPlan(graph);
+    plan.typeLayout = graph.typeLayout || {};
+    // Direction boxes are laid out first and join the stacked lists as leaves of the main layout.
+    const directed = await planDirected(graph, domIndex, stackRoots, collapsed, plan, rootOptions);
+    const leafRoots = directed ? new Set([...(stackRoots || []), ...directed.roots]) : stackRoots;
     const elkGraph = {
       id: "root",
       layoutOptions: rootOptions,
-      children: roots.map((r) => toElk(r, domIndex, hints, stackRoots, collapsed)),
-      edges: elkEdges(graph, stackRoots),
+      children: withRegionBoxes(null, roots, (r) => toElk(r, domIndex, hints, leafRoots, collapsed, plan), plan),
+      edges: elkEdges(graph, leafRoots),
     };
 
     // Compounds default to ELK's `layered`; propagate the root algorithm so
@@ -609,17 +763,28 @@ window.IOFlow = window.IOFlow || {};
       declump(laid, 16, gap, domIndex);
     }
 
-    const pos = {};
-    (function walk(nodes) {
-      (nodes || []).forEach((n) => {
-        pos[n.id] = { x: n.x || 0, y: n.y || 0, w: n.width || 0, h: n.height || 0 };
-        walk(n.children);
-      });
-    })(laid.children);
+    const pos = flatten(laid.children, {});
     // Stacked members never went through ELK; their planned positions join
     // the laid map here so state.pos (edges, drag, save) covers them too.
+    // So do the children of direction boxes, from their own runs.
     if (stacks) Object.assign(pos, stacks.pos);
-    return withRoutes(pos, elkRouting(graph.diagram) && !deoverlap ? collectRoutes(laid) : null);
+    if (directed) Object.assign(pos, directed.pos);
+    let routes = elkRouting(graph.diagram) && !deoverlap ? collectRoutes(laid) : null;
+    // An edge with an end inside a direction box was routed to the box, not to that end; edges.js draws its own path for it.
+    if (routes && directed) {
+      const parentOf = {};
+      graph.nodes.forEach((n) => {
+        parentOf[n.id] = n.parent == null ? null : n.parent;
+      });
+      const inBox = (id) => {
+        for (let cur = parentOf[id]; cur != null; cur = parentOf[cur]) if (directed.roots.has(cur)) return true;
+        return false;
+      };
+      graph.edges.forEach((e, i) => {
+        if (inBox(e.source) || inBox(e.target)) delete routes["edge_" + i];
+      });
+    }
+    return withRoutes(pos, routes);
   }
 
   IOF.layout = { run, planStacks };
